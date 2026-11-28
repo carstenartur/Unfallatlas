@@ -51,7 +51,7 @@ Die derzeit abgedeckten Ausgaben sind:
 
 | Lock-Referenz | Paket | Eingabe | ausgelieferte Ausgabe |
 |---|---|---|---|
-| `export.docx.iife` | `docx@9.16.1` | `dist/index.iife.js` | `vendor/export/docx.js` |
+| `export.docx.iife` | `docx@9.16.2` | `dist/index.iife.js` | `vendor/export/docx.js` |
 | `export.pdfmake.min` | `pdfmake@0.3.15` | `build/pdfmake.min.js` | `vendor/export/pdfmake.js` |
 | `export.pdfmake.font-container` | `pdfmake@0.3.15` | `build/vfs_fonts.js` | `vendor/export/pdfmake-fonts.js` |
 
@@ -107,21 +107,21 @@ einen vollständigen SBOM-Status vorzutäuschen.
 
 ## Reproduktion des ausgelieferten DOCX-Bundles
 
-Für `docx@9.16.1` wurde das vollständige Upstream-Build mit Node 26.13.1
+Für `docx@9.16.2` wurde das vollständige Upstream-Build mit Node 26.13.1
 und npm 11.20.0 aus dem vom npm-Release benannten Git-Stand
-`c693e08796d3397afded84938d521a1bc5f7bc52` ausgeführt. Das im Quellarchiv
+`8fed97ef529a6e467fc23cf07d41c07f15823df7` ausgeführt. Das im Quellarchiv
 enthaltene npm-Lockfile liegt vollständig in `vendor/docx-build/npm-lock.json.gz`.
 Das Prüfskript vergleicht die entpackte Kopie byteweise mit der Herstellerdatei.
 Sie fixiert auch die Versionen von fflate (0.8.3),
 nanoid (6.0.2), Vite (8.3.8) und Rolldown (1.2.18). Gebautes und vom
-Site-Build kopiertes IIFE haben jeweils 1.064.491 Bytes und denselben SHA-256
-`fb8c322a8823905718e832af476234396206b1d32b1b12c8ce72824eda754c9f`.
+Site-Build kopiertes IIFE haben jeweils 1.073.322 Bytes und denselben SHA-256
+`1280b200b7384c883a64e524ec9281c09e92d3e0016d459d1f58a2c30b62ec0a`.
 Der Seitenbuild prüft die drei npm-Quellpfade im IIFE, den Hash des
 entpackten Hersteller-Locks und die unveränderten MIT-Texte. Notice und
 CycloneDX binden `fflate@0.8.3` und `nanoid@6.0.2` als enthaltene Komponenten
 an `vendor/export/docx.js`.
 
-Die 356 im IIFE markierten DOCX-Quelldateien sind im Herstellerarchiv enthalten.
+Die 360 im IIFE markierten DOCX-Quelldateien sind im Herstellerarchiv enthalten.
 Beim Packer liegt unter dem Marker `src/export/packer/stream.ts` auch der
 `events@3.3.0`-Polyfill. Das Modul importiert den EventEmitter und übernimmt die
 benötigte Pipe-Implementierung aus `stream-browserify@3.0.0`. Beide stammen aus
