@@ -703,8 +703,8 @@
 
   function draw(ctx, state, rect, freshness) {
     const viewport = rectOf(state.map.getBounds());
-    const { complete, stale } = freshness;
-    const key = `${rect?.join(',') || 'all'}|${viewport?.join(',') || 'empty'}|${complete}|${stale}`;
+    const { complete, stale, expired } = freshness;
+    const key = `${rect?.join(',') || 'all'}|${viewport?.join(',') || 'empty'}|${complete}|${stale}|${expired}`;
     if (state.rendered === key) return;
     state.rendered = key;
     const data = state.data;
@@ -729,7 +729,7 @@
         } else if (!visible.length) status = 'Keine verorteten Ratsvorgänge im Kartenausschnitt' + (rect ? ' innerhalb der Markierung' : '') + '.';
         if (data.coverage?.truncated) status += ' · Detailbudget erreicht';
         if (!complete) status += ' · Teilbestand';
-        if (stale) status += ' · Veralteter Datenstand';
+        if (stale) status += expired ? ` · Archivstand vom ${data.manifest.generatedAt.slice(0, 10)}` : ' · Veralteter Datenstand';
         if (data.manifest.refreshFailure) status += ' · Aktualisierung fehlgeschlagen';
         if (state.pending) status += ' · Kartenausschnitt wird geladen …';
         if (state.loadError) status += ' · Aktualisierung fehlgeschlagen; Karte bewegen oder Layer erneut einschalten';
@@ -753,7 +753,7 @@
         status = `${total} ${total === 1 ? 'verorteter Ratsvorgang' : 'verortete Ratsvorgänge'}${scope} · ${shown} im Kartenausschnitt`;
       }
       if (!complete) status += ' · Teilbestand';
-      if (stale) status += ' · Veralteter Datenstand';
+      if (stale) status += expired ? ` · Archivstand vom ${data.manifest.generatedAt.slice(0, 10)}` : ' · Veralteter Datenstand';
       if (data.manifest.refreshFailure) status += ' · Aktualisierung fehlgeschlagen';
       if (state.status.textContent !== status) state.status.textContent = status;
     } catch (error) {
@@ -769,7 +769,7 @@
     const { generatedAt, coverage: { from, to, bodies } } = manifest;
     const date = value => String(value || '').slice(0, 10).split('-').reverse().join('.');
     const details = state.coverage;
-    const labels = expired ? ['Abgelaufen'] : [!complete && 'Teilbestand', stale && 'Veraltet'].filter(Boolean);
+    const labels = expired ? ['Archivstand'] : [!complete && 'Teilbestand', stale && 'Veraltet'].filter(Boolean);
     const summary = `Datenstand und Abdeckung${labels.length ? ` (${labels.join(', ')})` : ''}`;
     if (!details.hidden && state.coverageManifest === manifest && details.firstElementChild?.textContent === summary) return;
     state.coverageManifest = manifest;
@@ -824,18 +824,16 @@
     const showCount = manifest => {
       if (!active()) return;
       const { stale, expired, nextCheckAt } = UA.RisCatalogue.snapshotStatus(manifest);
-      if (expired) {
-        setLabel(expiredLabel);
-        return;
-      }
       const total = manifest.recordCount ?? manifest.records.count;
       let label = `Ratsvorgänge im veröffentlichten Katalog: ${total.toLocaleString('de-DE')}`;
       if (manifest.schemaVersion === 2) label += ` (davon ${manifest.mappedRecordCount.toLocaleString('de-DE')} verortet)`;
       for (const breakdown of catalogueLevelCountLabels(manifest)) label += ` · ${breakdown}`;
       if (!manifest.coverage.complete) label += ' · Teilbestand';
-      if (stale) label += ' · Veralteter Datenstand';
+      if (expired) label += ` · Archivstand vom ${manifest.generatedAt.slice(0, 10)}`;
+      else if (stale) label += ' · Veralteter Datenstand';
       if (manifest.refreshFailure) label += ' · Aktualisierung fehlgeschlagen';
       setLabel(label);
+      if (!Number.isFinite(nextCheckAt)) return;
       const delay = Math.max(0, Math.min(nextCheckAt - Date.now(), 0x7fffffff));
       count.timer = setTimeout(() => showCount(manifest), delay);
     };
@@ -912,14 +910,6 @@
     if (state.toggle.checked && state.data) {
       const { manifest } = state.data;
       const freshness = UA.RisCatalogue.snapshotStatus(manifest);
-      if (freshness.expired) {
-        clearLayer(state);
-        state.data = null;
-        state.legend.hidden = true;
-        showCoverage(state, manifest, freshness);
-        showError(state, { code: 'RIS_SNAPSHOT_EXPIRED' });
-        return;
-      }
       scheduleFreshnessCheck(ctx, state, freshness.nextCheckAt);
       if (state.data.partitioned && state.loadedKey !== query.key && state.pendingKey !== query.key) {
         loadSnapshot(ctx, state, false, false, query);
@@ -1023,9 +1013,6 @@
       return null;
     }
     if (!active()) return null;
-    if (UA.RisCatalogue.snapshotStatus(data.manifest).expired) {
-      throw new Error('Der Kartenbestand ist abgelaufen.');
-    }
     if (data.partitioned && state.data?.manifest.generation === data.manifest.generation) data = state.data;
     if (state.data !== data || !snapshotMatches(data.manifest, ref.snapshot)) {
       throw new Error('Treffer und Karte stammen aus unterschiedlichen Datenständen. Bitte die Recherche erneut starten.');

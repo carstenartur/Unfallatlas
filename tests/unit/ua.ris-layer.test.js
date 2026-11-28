@@ -210,7 +210,7 @@ describe('Ratsvorgänge in the V2 map', () => {
     expect(footer.textContent).not.toMatch(/99|\b0\b/);
   });
 
-  test('a retained legacy count is marked stale and disappears when its snapshot expires', async () => {
+  test('a retained legacy count is marked stale and remains visible in the archive', async () => {
     jest.useFakeTimers();
     mountPanelFooter();
     const day = 24 * 60 * 60 * 1000;
@@ -226,8 +226,8 @@ describe('Ratsvorgänge in the V2 map', () => {
     expect(footer.textContent).not.toMatch(/53|verortet/i);
 
     await jest.advanceTimersByTimeAsync(day);
-    expect(footer.textContent).toMatch(/abgelaufen/i);
-    expect(footer.textContent).not.toContain('42');
+    expect(footer.textContent).toContain('Archivstand vom ' + generatedAt.slice(0, 10));
+    expect(footer.textContent).toContain('42');
   });
 
   test('panning rechecks an unavailable footer count after the manifest cache expires', async () => {
@@ -747,7 +747,7 @@ describe('Ratsvorgänge in the V2 map', () => {
     expect(risRecordIds(ctx.map)).toEqual(['A']);
   });
 
-  test('removes a retained fallback at expiry even while the map sits idle', async () => {
+  test('keeps a dated archive at expiry even while the map sits idle', async () => {
     const expiresAt = '2026-09-08T10:00:00Z';
     const warning = 'Die letzte Aktualisierung des Ratsdatenstands ist fehlgeschlagen.';
     jest.useFakeTimers({ now: Date.parse('2026-09-01T10:00:00Z') });
@@ -769,11 +769,11 @@ describe('Ratsvorgänge in the V2 map', () => {
 
     await jest.advanceTimersByTimeAsync(Date.parse(expiresAt) - Date.now());
 
-    expect(risRecordIds(ctx.map)).toEqual([]);
-    expect(status.textContent).toMatch(/abgelaufen/i);
+    expect(risRecordIds(ctx.map)).toEqual(['A']);
+    expect(status.textContent).toContain('Archivstand vom 2026-08-25');
   });
 
-  test('expires an idle map even when the last update never published a warning', async () => {
+  test('keeps an idle map available even when the last update never published a warning', async () => {
     jest.useFakeTimers({ now: Date.parse('2026-11-14T09:59:59Z') });
     const bundle = snapshot([point]);
     bundle.manifest.generatedAt = '2026-10-31T10:00:00Z';
@@ -783,7 +783,7 @@ describe('Ratsvorgänge in the V2 map', () => {
     await jest.advanceTimersByTimeAsync(0);
     expect(risRecordIds(ctx.map)).toEqual(['A']);
     await jest.advanceTimersByTimeAsync(1000);
-    expect(risRecordIds(ctx.map)).toEqual([]);
+    expect(risRecordIds(ctx.map)).toEqual(['A']);
   });
 
   test('distinguishes an absent catalogue, an invalid snapshot, and a catalogue without located records', async () => {

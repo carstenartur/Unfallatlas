@@ -125,7 +125,7 @@ function assertUnexpiredSnapshot(manifest, now) {
   }
 }
 
-async function validateRisDirectory(directory, { requireAll = false, now = new Date() } = {}) {
+async function validateRisDirectory(directory, { requireAll = false } = {}) {
   const names = await listDirectory(directory);
   const cities = CITIES.filter(city => names.includes(`${city}.json`));
   if (requireAll && cities.length !== CITIES.length) {
@@ -134,7 +134,6 @@ async function validateRisDirectory(directory, { requireAll = false, now = new D
   const manifests = [];
   for (const city of cities) {
     const { manifest } = await readRisSnapshot(directory, city);
-    assertUnexpiredSnapshot(manifest, now);
     manifests.push(manifest);
   }
   const files = new Set((await Promise.all(manifests.map(manifest => snapshotFiles(directory, manifest)))).flat());
@@ -617,6 +616,9 @@ async function refreshCity({ directory, city, startedAt, clock, fetchPublished, 
       throw new Error(`${city}: ${published.error ? `Invalid or unavailable deployed snapshot: ${published.error.message}` : 'No deployed snapshot found'}`);
     }
     const previous = latestSnapshot(local, published);
+    if (published.error && previous.manifest && startedAt.getTime() >= previous.generated + RIS_FALLBACK_MAX_AGE_MS) {
+      throw new Error(`${city}: archive could not verify the deployed fallback: ${published.error.message}`);
+    }
     let selected = previous;
     let status = restoreOnly ? 'restored' : 'current';
     let reason;
@@ -633,8 +635,8 @@ async function refreshCity({ directory, city, startedAt, clock, fetchPublished, 
       !previous.manifest?.sourceStatuses?.some(source => source.source === 'region-hannover-ris' && source.recordCount > 0));
     const previousRegion = previous.manifest?.sourceStatuses?.find(source => source.source === 'region-hannover-ris');
     const firstRegionImport = upgradeRegion && (!previousRegion || previousRegion.status !== 'failed' && previousRegion.retrievedAt === null);
-    const fallbackExpired = previous.manifest && startedAt.getTime() >= previous.generated + RIS_FALLBACK_MAX_AGE_MS;
-    const canRetrySource = checkpointRetry || firstRegionImport || !lastFailure || fallbackExpired || startedAt.getTime() - Date.parse(lastFailure) >= SOURCE_RETRY_MS;
+
+    const canRetrySource = checkpointRetry || firstRegionImport || !lastFailure || startedAt.getTime() - Date.parse(lastFailure) >= SOURCE_RETRY_MS;
     const refreshDue = checkpointRetry || !previous.manifest || upgradeLocations || upgradeHistory || upgradeRegion || startedAt.getTime() - previous.generated >= REFRESH_AFTER_MS;
     // An explicit zero budget must not enter a source collector at all. Manual
     // checkpoint recovery is exempt: its collector verifies local files only.
@@ -647,7 +649,7 @@ async function refreshCity({ directory, city, startedAt, clock, fetchPublished, 
       } catch (error) {
         reason = error?.message || 'Official RIS refresh failed';
         const expiry = previous.generated + RIS_FALLBACK_MAX_AGE_MS;
-        if (previous.manifest && clock().getTime() < expiry) {
+        if (previous.manifest && (!published.error || clock().getTime() < expiry)) {
           let fallback = exclusions.size
             ? await prepareExclusionFallback(path.join(scratch, 'public-fallback'), previous, exclusions, startedAt) : previous;
           if (fallback && firstRegionImport) {
@@ -681,7 +683,6 @@ async function refreshCity({ directory, city, startedAt, clock, fetchPublished, 
     }
 
     if (!restoreOnly && selected.manifest && (needsLocationAssessment(selected.manifest) || selected.manifest.schemaVersion !== 2)) {
-      assertUnexpiredSnapshot(selected.manifest, clock());
       try {
         selected = await prepareLocalAssessment(path.join(scratch, 'local-assessment'), selected, startedAt);
       } catch (error) {
@@ -697,7 +698,6 @@ async function refreshCity({ directory, city, startedAt, clock, fetchPublished, 
       throw new Error(`Hannover checkpoint recovery failed: ${reason || `${status}; ${recordCount(manifest) || 0} records, minimum ${checkpointRetry.minimumRecords}`}`);
     }
     if (manifest) {
-      assertUnexpiredSnapshot(manifest, clock());
       if (selected.rewriteManifest || selected.directory !== directory) await installSnapshot(directory, selected);
     }
     await pruneCity(directory, city, manifest);
