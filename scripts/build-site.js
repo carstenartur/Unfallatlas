@@ -52,9 +52,8 @@ const VENDOR_ASSETS = Object.freeze([
   ['leaflet', 'dist/images/marker-icon.png', 'vendor/leaflet/images/marker-icon.png'],
   ['leaflet', 'dist/images/marker-icon-2x.png', 'vendor/leaflet/images/marker-icon-2x.png'],
   ['leaflet', 'dist/images/marker-shadow.png', 'vendor/leaflet/images/marker-shadow.png'],
-  ['leaflet.markercluster', 'dist/MarkerCluster.css', 'vendor/leaflet.markercluster/MarkerCluster.css'],
   ['leaflet.markercluster', 'dist/MarkerCluster.Default.css', 'vendor/leaflet.markercluster/MarkerCluster.Default.css'],
-  ['leaflet.markercluster', 'dist/leaflet.markercluster.js', 'vendor/leaflet.markercluster/leaflet.markercluster.js'],
+  ['leaflet.markercluster', 'dist/leaflet.markercluster-global.js', 'vendor/leaflet.markercluster/leaflet.markercluster.js'],
   ['leaflet.heat', LEAFLET_HEAT_SOURCE, LEAFLET_HEAT_ASSET],
   ['leaflet-draw', 'dist/leaflet.draw.css', 'vendor/leaflet-draw/leaflet.draw.css'],
   ['leaflet-draw', 'dist/leaflet.draw.js', 'vendor/leaflet-draw/leaflet.draw.js'],
@@ -73,7 +72,11 @@ const VENDOR_ASSETS = Object.freeze([
 // license metadata; that distinction is preserved in the generated notices.
 const VENDOR_LICENSES = Object.freeze({
   leaflet: Object.freeze({ spdx: 'BSD-2-Clause', sourcePath: 'LICENSE' }),
-  'leaflet.markercluster': Object.freeze({ spdx: 'MIT', sourcePath: 'MIT-LICENCE.txt' }),
+  // The 2.0.0 npm archive omits MIT-LICENCE.txt from the upstream v2.0.0 tag.
+  'leaflet.markercluster': Object.freeze({
+    spdx: 'MIT',
+    repositorySourcePath: 'licenses/vendor/leaflet.markercluster-2.0.0-MIT.txt',
+  }),
   'leaflet.heat': Object.freeze({ spdx: 'BSD-2-Clause', sourcePath: 'LICENSE' }),
   'leaflet-draw': Object.freeze({
     spdx: 'MIT',
