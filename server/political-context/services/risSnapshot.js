@@ -126,7 +126,7 @@ function normalizeRefreshFailure(value, generatedAt) {
   const generated = Date.parse(generatedAt);
   const attempted = Date.parse(attemptedAt);
   const expiry = Date.parse(expiresAt);
-  if (attempted < generated || attempted >= expiry || expiry !== generated + RIS_FALLBACK_MAX_AGE_MS) {
+  if (attempted < generated || expiry !== generated + RIS_FALLBACK_MAX_AGE_MS) {
     throw new Error('Invalid RIS refresh failure time range');
   }
   return { attemptedAt, reason, expiresAt };

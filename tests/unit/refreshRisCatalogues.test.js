@@ -478,48 +478,21 @@ test('publishes a successful recovery without carrying forward the failure', asy
   expect((await readRisSnapshot(directory, 'bonn')).manifest).not.toHaveProperty('refreshFailure');
 });
 
-test('does not reinstall a deployed fallback that expires during an ongoing outage', async () => {
-  await seedFallback(published);
-  await expect(refresh({
-    cities: ['bonn'], now: EXPIRY, collect: () => { throw new Error('OParl HTTP 503'); },
-  })).resolves.toMatchObject([{ city: 'bonn', status: 'unavailable', reason: expect.stringMatching(/expired/i) }]);
-  expect(await validateRisDirectory(directory)).toEqual([]);
+test('retains a verified archive across source failures with its original source date', async () => {
+  const prior = await seedFallback(published);
+  const later = new Date(EXPIRY.getTime() + 86400000);
+  await expect(refresh({ cities: ['bonn'], now: later, collect: () => { throw new Error('OParl HTTP 503'); } }))
+    .resolves.toMatchObject([{ city: 'bonn', status: 'retained', generatedAt: prior.generatedAt }]);
+  const [archive] = await validateRisDirectory(directory);
+  expect(archive.refreshFailure.attemptedAt).toBe(later.toISOString());
 });
 
-test('does not install a fallback that expires while the official crawl is running', async () => {
-  await seedFallback(published);
-  jest.useFakeTimers({
-    now: new Date('2026-11-14T08:59:59.999Z'),
-    doNotFake: ['nextTick', 'queueMicrotask', 'setImmediate', 'clearImmediate', 'setTimeout', 'clearTimeout'],
-  });
-  try {
-    await expect(refresh({
-      cities: ['bonn'], now: undefined,
-      collect: () => { jest.setSystemTime(EXPIRY); throw new Error('OParl HTTP 503'); },
-    })).resolves.toMatchObject([{ city: 'bonn', status: 'unavailable', reason: expect.stringMatching(/expired/i) }]);
-    expect(await validateRisDirectory(directory)).toEqual([]);
-  } finally {
-    jest.useRealTimers();
-  }
-});
-
-test('omits an expired legacy snapshot when the first refresh attempt fails', async () => {
-  await writeRisSnapshot(directory, 'bonn', catalogue('bonn'), { now: OLD });
-  await expect(refresh({ cities: ['bonn'], collect: () => { throw new Error('OParl HTTP 503'); } }))
-    .resolves.toMatchObject([{ city: 'bonn', status: 'unavailable', reason: expect.stringMatching(/expired/i) }]);
-  expect(await validateRisDirectory(directory)).toEqual([]);
-});
-
-test('restore-only refuses a deployed fallback at its expiry', async () => {
-  await seedFallback(published);
-  await expect(refresh({ cities: ['bonn'], now: EXPIRY, restoreOnly: true })).rejects.toThrow(/bonn.*expired/i);
-  expect(await validateRisDirectory(directory)).toEqual([]);
-});
-
-test('restore-only and publication validation reject an overdue unmarked snapshot', async () => {
-  await writeRisSnapshot(published, 'bonn', catalogue('bonn'), { now: OLD });
-  await expect(refresh({ cities: ['bonn'], restoreOnly: true })).rejects.toThrow(/bonn.*expired/i);
-  await expect(validateRisDirectory(published, { now: NOW })).rejects.toThrow(/bonn.*expired/i);
+test.each([true, false])('restores the dated archive without municipal requests (restoreOnly=%s)', async restoreOnly => {
+  const prior = await writeRisSnapshot(published, 'bonn', catalogue('bonn'), { now: OLD });
+  const collect = jest.fn();
+  await refresh({ cities: ['bonn'], restoreOnly, workBudget: 0, collect });
+  expect(collect).not.toHaveBeenCalled();
+  expect((await validateRisDirectory(directory))[0].generatedAt).toBe(prior.generatedAt);
 });
 
 test('fails closed if the only verified fallback is expired and the deployed state is unknown', async () => {
@@ -528,7 +501,7 @@ test('fails closed if the only verified fallback is expired and the deployed sta
     cities: ['bonn'], now: EXPIRY,
     collect: () => { throw new Error('OParl HTTP 503'); },
     fetchPublished: async () => new Response(null, { status: 503 }),
-  })).rejects.toThrow(/expired.*could not verify the deployed fallback/i);
+  })).rejects.toThrow(/could not verify the deployed fallback/i);
   expect((await readRisSnapshot(directory, 'bonn')).manifest).toEqual(prior);
 });
 
@@ -573,10 +546,10 @@ test('artifact validation refuses a manifest with a corrupt or missing map asset
   await expect(validateRisDirectory(directory)).rejects.toThrow(/missing.*map asset/i);
 });
 
-test('artifact validation accepts the verified fallback until its expiry', async () => {
+test('artifact validation accepts the verified fallback across the archive threshold', async () => {
   const manifest = await seedFallback(directory);
   await expect(validateRisDirectory(directory, { now: new Date('2026-11-14T08:59:59.999Z') })).resolves.toEqual([manifest]);
-  await expect(validateRisDirectory(directory, { now: EXPIRY })).rejects.toThrow(/bonn.*expired/i);
+  await expect(validateRisDirectory(directory, { now: EXPIRY })).resolves.toEqual([manifest]);
 });
 
 test('production artifact validation requires both city snapshots', async () => {
@@ -925,16 +898,16 @@ test.each([FRESH, FALLBACK])('a recent source retry backoff permits local assess
   expect(collect).not.toHaveBeenCalled();
 });
 
-test('attempts recovery when a recently failed fallback expires instead of keeping it during the retry backoff', async () => {
+test('keeps the retry backoff when a catalogue enters archive status', async () => {
   const prior = await seedFallback(published);
   prior.refreshFailure.attemptedAt = new Date(EXPIRY.getTime() - 30 * 60_000).toISOString();
   await fs.writeFile(path.join(published, 'bonn.json'), JSON.stringify(prior));
   const collect = jest.fn(() => catalogue('bonn', { count: 3 }));
   await expect(refresh({ cities: ['bonn'], now: EXPIRY, collect })).resolves.toMatchObject([{
-    status: 'published', generatedAt: EXPIRY.toISOString(), records: 3,
+    generatedAt: prior.generatedAt,
   }]);
-  expect(collect).toHaveBeenCalledTimes(1);
-  expect((await readRisSnapshot(directory, 'bonn')).manifest).not.toHaveProperty('refreshFailure');
+  expect(collect).not.toHaveBeenCalled();
+  expect((await readRisSnapshot(directory, 'bonn')).manifest).toHaveProperty('refreshFailure');
 });
 
 test('restore-only copies an unassessed legacy snapshot byte for byte', async () => {

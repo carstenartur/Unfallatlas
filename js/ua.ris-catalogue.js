@@ -256,7 +256,6 @@
       && failure.reason === failure.reason.replace(/\s+/gu, ' ').trim()
       && !/[<>\p{Cc}\p{Cf}\p{Cs}]/u.test(failure.reason)
       && Date.parse(failure.attemptedAt) >= Date.parse(generatedAt)
-      && Date.parse(failure.attemptedAt) < Date.parse(failure.expiresAt)
       && Date.parse(failure.expiresAt) === Date.parse(generatedAt) + MAX_FALLBACK_AGE);
   }
 
@@ -364,18 +363,12 @@
     const expired = now.getTime() >= expiresAt;
     const warnings = [...(manifest.coverage.warnings || [])];
     if (failure) warnings.push(`${failure.reason} Letzter Versuch am ${failure.attemptedAt.slice(0, 10)}.`);
-    if (stale) warnings.push('Der veröffentlichte Datenstand ist älter als acht Tage.');
+    if (expired) warnings.push(`Archivstand vom ${manifest.generatedAt.slice(0, 10)}. Änderungen und Rücknahmen seitdem sind möglich.`);
+    else if (stale) warnings.push('Der veröffentlichte Datenstand ist älter als acht Tage.');
     return {
       complete: manifest.coverage.complete && !stale && !failure,
-      stale, expired, warnings, nextCheckAt: stale ? expiresAt : staleAt
+      stale, expired, warnings, nextCheckAt: expired ? null : stale ? expiresAt : staleAt
     };
-  }
-
-  function availableStatus(manifest, now) {
-    const status = snapshotStatus(manifest, now);
-    if (status.expired) throw error('RIS_SNAPSHOT_EXPIRED',
-      'Der letzte geprüfte Ratsdatenstand ist abgelaufen. Bitte das amtliche Portal öffnen.');
-    return status;
   }
 
   function referenceSnapshot(manifest, { complete, stale, warnings }) {
@@ -407,7 +400,7 @@
 
   function searchSnapshot({ manifest, records }, params, now = new Date()) {
     const levels = searchLevels(params.sourceLevels);
-    const status = availableStatus(manifest, now);
+    const status = snapshotStatus(manifest, now);
     const city = params.city || manifest.city;
     const terms = [...new Set((params.searchTerms || []).map(fold))]
       .filter(term => term.length >= 3 && term !== fold(city)).slice(0, 12);
@@ -514,7 +507,6 @@
 
     async function readBundle(city, withMap, revalidate) {
       const manifest = await loadManifest(city, revalidate);
-      availableStatus(manifest, now());
       const records = await loadAsset(manifest.records);
       if (!Array.isArray(records) || records.length !== manifest.records.count
           || records.some(record => !validText(record?.id) || !validText(record.title) || !validText(record.type)
@@ -529,7 +521,7 @@
       if (!withMap) return { manifest, records };
       const features = await loadAsset(manifest.map);
       if (!validMap(features, byId, manifest.map.count)) throw invalid();
-      const snapshot = referenceSnapshot(manifest, availableStatus(manifest, now()));
+      const snapshot = referenceSnapshot(manifest, snapshotStatus(manifest, now()));
       return { manifest, records: records.map(record => attachSnapshot(record, snapshot)), features };
     }
 
@@ -567,7 +559,6 @@
     const partitionReaders = new Map();
     async function partition(city, options = {}) {
       const manifest = await loadManifest(city, options.revalidate === true);
-      availableStatus(manifest, now());
       assertRequestedSnapshot(manifest, options.snapshot);
       if (manifest.schemaVersion !== 2) return null;
       let reader = partitionReaders.get(manifest.generation);
@@ -613,7 +604,7 @@
           locations: locations.items,
           locationsNextPage: locations.nextPage
         } : {})
-      }, referenceSnapshot(part.manifest, availableStatus(part.manifest, now())));
+      }, referenceSnapshot(part.manifest, snapshotStatus(part.manifest, now())));
     }
     async function loadRecord(city, id, options = {}) {
       const part = await partition(city, options);
@@ -625,7 +616,7 @@
           ...(record.locations ? { locations: record.locations.map((location, index) => ({
             ...location, ...(location.mapped ? { geometryId: legacyGeometryId(index) } : {})
           })) } : {})
-        }, referenceSnapshot(bundle.manifest, availableStatus(bundle.manifest, now())));
+        }, referenceSnapshot(bundle.manifest, snapshotStatus(bundle.manifest, now())));
       }
       return recordFrom(part, id);
     }
@@ -1155,7 +1146,7 @@
         relatedIncomplete = true;
       }
       result.references = [...selected.values()];
-      const status = availableStatus(part.manifest, now());
+      const status = snapshotStatus(part.manifest, now());
       const complete = terms.length > 0 && limit > 0 && status.complete && !hasMore && !limited && !relatedIncomplete;
       result.meta.searchStatus = state.f || result.references.length ? complete ? 'results-found' : 'partial-results' : complete ? 'searched-no-results' : 'incomplete';
       result.meta.truncated = !complete;
@@ -1172,14 +1163,10 @@
     return {
       cityKey,
       snapshotStatus: manifest => snapshotStatus(manifest, now()),
-      async loadManifest(city) {
-        const manifest = await loadManifest(city);
-        availableStatus(manifest, now());
-        return manifest;
-      },
+      loadManifest,
       hasManifest(city) {
         const manifest = manifests.get(cityKey(city))?.manifest;
-        return Boolean(manifest && !snapshotStatus(manifest, now()).expired);
+        return Boolean(manifest);
       },
       async search(params) {
         searchLevels(params.sourceLevels);
@@ -1190,7 +1177,7 @@
       async resolveReferences(city, references) {
         const part=await partition(city,{revalidate:true});
         if(part) {
-          const snapshot=referenceSnapshot(part.manifest,availableStatus(part.manifest,now()));
+          const snapshot=referenceSnapshot(part.manifest,snapshotStatus(part.manifest,now()));
           return Promise.all(references.map(async reference=>{
             if(!reference.snapshot)return reference;
             const record=await recordFrom(part,reference.id),prior=reference.snapshot;
@@ -1199,7 +1186,7 @@
           }));
         }
         const { manifest, records } = await load(city, false, false);
-        const snapshot = referenceSnapshot(manifest, availableStatus(manifest, now()));
+        const snapshot = referenceSnapshot(manifest, snapshotStatus(manifest, now()));
         const byId = new Map(records.map(record => [record.id, record]));
         return references.map(reference => {
           const prior = reference.snapshot;

@@ -390,7 +390,6 @@ test.each([
   ['noncanonical attempt timestamp', { ...refreshFailure, attemptedAt: '2026-11-07T10:00:00Z' }],
   ['invalid calendar day', { ...refreshFailure, attemptedAt: '2026-10-32T10:00:00.000Z' }],
   ['attempt before generation', { ...refreshFailure, attemptedAt: '2026-10-31T08:00:00.000Z' }],
-  ['attempt at expiry', { ...refreshFailure, attemptedAt: refreshFailure.expiresAt }],
   ['extended expiry', { ...refreshFailure, expiresAt: '2026-11-15T09:00:00.000Z' }],
   ['empty reason', { ...refreshFailure, reason: '' }],
   ['unsafe reason', { ...refreshFailure, reason: 'Source error\n<script>alert(1)</script>' }],

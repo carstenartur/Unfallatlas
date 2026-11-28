@@ -283,7 +283,7 @@ test('checks a refreshed descriptor even when the asset path was cached', async 
   await expect(catalogue.search(params)).rejects.toMatchObject({ code: 'RIS_SNAPSHOT_INVALID' });
 });
 
-test('marks a recent failed refresh incomplete and expires the fallback from search and map', async () => {
+test('marks a recent failed refresh incomplete and keeps the archive available in search and map', async () => {
   let clock = now();
   const { manifest, catalogue } = fixture(() => clock);
   const reason = 'Die letzte Aktualisierung der amtlichen Ratsdaten ist fehlgeschlagen.';
@@ -299,17 +299,17 @@ test('marks a recent failed refresh incomplete and expires the fallback from sea
     complete: false, stale: false, warnings: expect.arrayContaining([expect.stringContaining(reason)])
   });
   clock = new Date(manifest.refreshFailure.expiresAt);
-  await expect(catalogue.search(params)).rejects.toMatchObject({ code: 'RIS_SNAPSHOT_EXPIRED' });
-  await expect(catalogue.loadMap('Hannover')).rejects.toMatchObject({ code: 'RIS_SNAPSHOT_EXPIRED' });
+  expect((await catalogue.search(params)).meta).toMatchObject({ stale: true, searchStatus: 'incomplete' });
+  expect((await catalogue.loadMap('Hannover')).records).toHaveLength(2);
 });
 
-test('expires a catalogue even if no failed-refresh manifest reached the browser', async () => {
+test('retains an archive even if no failed-refresh manifest reached the browser', async () => {
   let clock = new Date('2026-11-20T09:59:59Z');
   const { catalogue } = fixture(() => clock);
   expect((await catalogue.loadMap('Hannover')).records).toHaveLength(2);
   clock = new Date('2026-11-20T10:00:00Z');
-  expect(catalogue.hasManifest('Hannover')).toBe(false);
-  await expect(catalogue.loadMap('Hannover')).rejects.toMatchObject({ code: 'RIS_SNAPSHOT_EXPIRED' });
+  expect(catalogue.hasManifest('Hannover')).toBe(true);
+  expect((await catalogue.loadMap('Hannover')).records).toHaveLength(2);
 });
 
 test('documents the provenance fields emitted in a fallback search response', () => {

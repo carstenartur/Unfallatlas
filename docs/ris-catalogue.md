@@ -319,7 +319,7 @@ Auch beibehaltene Vorgänge, die im nächsten Abruf fehlen, behalten ihre urspr�
 Verifikationszeit. Ein frisch aktualisierter Stadtteil des Katalogs erneuert keine
 älteren Regionsbelege. Ein früherer Regionslink ohne importierte Datensätze löst den
 ersten echten Regionsimport aus, selbst wenn der Stadtkatalog noch frisch ist.
-Der Datenstand gilt nach acht Tagen als veraltet und läuft nach vierzehn Tagen ab.
+Der Datenstand gilt nach acht Tagen als veraltet und wird nach vierzehn Tagen als datierter Archivstand angezeigt. Karte und Recherche bleiben verfügbar. Der Pages-Build verwendet vorhandene geprüfte Bestände ohne kommunale Quellabrufe.
 Ein tatsächlich unterbrochener historischer Ausbau darf die Gültigkeit des alten
 Bestands nicht verlängern. Der dokumentierte Wiederholungsabstand nach Quellenfehlern
 bleibt erhalten. `--restore-only` übernimmt exakt einen geprüften veröffentlichten
