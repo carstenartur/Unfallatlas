@@ -322,7 +322,7 @@ Längere Erklärung falls nötig.
 ### Frontend-Bibliotheken (lokal aus dem gelockten Site-Build)
 
 - **Leaflet** (v1.9.4) - Interaktive Karten
-- **Leaflet.markercluster** (v1.5.3) - Marker-Clustering
+- **Leaflet.markercluster** (v2.0.0) - Marker-Clustering
 - **leaflet.heat** (v1.0.1) - Heatmap-Darstellung
 - **Leaflet.draw** (v1.0.4) - Zeichenfunktionen
 - **leaflet-image** (v0.4.0) - Karten-Export
