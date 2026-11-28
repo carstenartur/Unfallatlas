@@ -745,8 +745,9 @@ test.each([false, true])('failed refreshed checkpoint details preserve their ver
     }
     const expiry = new Date('2026-11-15T11:00:00Z');
     const next = await collect(expiry, fixture({ years: { 2021: results([row(key, 'Aktueller amtlicher Listentitel')]) } }).requestText);
-    await expect(publish(expiry, next)).resolves.toMatchObject([{ status: 'unavailable' }]);
-    await expect(readRisSnapshot(directory, 'hannover')).rejects.toMatchObject({ code: 'ENOENT' });
+    await expect(publish(expiry, next)).resolves.toMatchObject([{ status: 'retained', generatedAt: verifiedAt.toISOString() }]);
+    const archive = await readRisSnapshot(directory, 'hannover');
+    expect(archive.features.features.map(item => item.geometry)).toEqual(before.features.features.map(item => item.geometry));
   } finally { await fs.rm(folder, { recursive: true, force: true }); }
 });
 
