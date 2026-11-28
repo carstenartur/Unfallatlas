@@ -12,11 +12,11 @@
   "trustedVendorBuilders": [],
   "verifiedBundleInventories": {
     "vendor/export/docx.js": {
-      "owner": "pkg:npm/docx@9.16.1",
-      "bundleSha256": "fb8c322a8823905718e832af476234396206b1d32b1b12c8ce72824eda754c9f",
+      "owner": "pkg:npm/docx@9.16.2",
+      "bundleSha256": "1280b200b7384c883a64e524ec9281c09e92d3e0016d459d1f58a2c30b62ec0a",
       "lockFile": "vendor/docx-build/npm-lock.json.gz",
-      "lockSha256": "262c681160112a123ce5740d4c89c8d50e2be0b9505032c9ebb91f827b75d0ee",
-      "componentEvidenceSha256": "1480b136de8ff2c578a40be6ecb4d311665f8ce004ab5513d83b5b87aaf8861b",
+      "lockSha256": "c294e545661f1a5739767a411995768ff5df42735e46bc844b09eabe8b953e33",
+      "componentEvidenceSha256": "42bf862ebbf706610c58d9c7c60ba1e8643fece0cc15f34db175810ca8b3163e",
       "modules": [
         "node_modules/fflate/esm/browser.js",
         "node_modules/nanoid/non-secure/index.js",
@@ -162,7 +162,7 @@
       "lockFile": "vendor/pdfmake-build/npm-lock.json",
       "lockSha256": "774707993a725893f1c7506bdbfa493394a51b2e56cb76804133b1f37b73af70",
       "sourceMapSha256": "aa9d3452539f10bafe8661612431f9ec6b5fd4840454ab1caba5be4bad2f2baf",
-      "componentEvidenceSha256": "0c90af56aac3dc56cbe1f33de5e1d22afba7b22e385ced20ceb8c7ff119df0f1",
+      "componentEvidenceSha256": "92ddfef97156d9758ee478e2fa6d32f6285f346b5449081ccac4960acfbe93e4",
       "sourceMapPurls": [
         "pkg:npm/%40noble/ciphers@2.4.0",
         "pkg:npm/%40noble/hashes@2.4.0",
@@ -633,7 +633,7 @@
   ],
   "verifiedSourceRebuilds": {
     "vendor/export/docx.js": {
-      "sha256": "fb8c322a8823905718e832af476234396206b1d32b1b12c8ce72824eda754c9f",
+      "sha256": "1280b200b7384c883a64e524ec9281c09e92d3e0016d459d1f58a2c30b62ec0a",
       "command": "bash scripts/verify-docx-upstream.sh"
     },
     "vendor/export/pdfmake.js": {
