@@ -132,7 +132,7 @@
     "leaflet-image": "0.4.0",
     "leaflet.heat": "1.0.1",
     "leaflet.markercluster": "2.0.0",
-    "pdfmake": "0.3.15",
+    "pdfmake": "0.3.16",
     "proj4": "2.23.0"
   },
   "overrides": {
