@@ -122,7 +122,7 @@
     ]
   },
   "dependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.66.0",
     "docx": "9.16.2",
     "express": "^5.2.1",
     "express-rate-limit": "^8.6.2",
