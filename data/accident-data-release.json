@@ -73,10 +73,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_augsburg.geojson.gz",
-          "bytes": 551288,
-          "uncompressedBytes": 10302866,
-          "sha256": "96fd80559d133d5101d552be4bc06a3895307d41f5a2e8efb00c6f2fd6ed9404",
-          "contentSha256": "8238df007132f2a9877b526beaf8ea02d3be222cd3487ab8a91dbb2b13c96ac6"
+          "bytes": 551353,
+          "uncompressedBytes": 10305985,
+          "sha256": "315ba55f1b6d0dc184960a9a5bc09d9275c41b683121c89e84b9b937ea3b652f",
+          "contentSha256": "0688c24d7d5b440421590d19645b47fc47367821397533b64d4c2382364395e0"
         }
       }
     },
@@ -116,10 +116,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_berlin.geojson.gz",
-          "bytes": 4427723,
-          "uncompressedBytes": 82287019,
-          "sha256": "8187bd612f7924af14efcdb16755fdf13cdd2a74189695fc061eed6548a1adca",
-          "contentSha256": "9134f343d58b549213e6ea0d0708e159e39a9dd5ad8c65cf946f9fda9aa488e5"
+          "bytes": 4427684,
+          "uncompressedBytes": 82276790,
+          "sha256": "97b39fcb1b1b0ff92c671775bf8edb5469bd808b9b8bcde7a423d22f68635e6b",
+          "contentSha256": "4fd84a373b368a679cb684dc5bfe48c5aed8fb7547f72db6b0d680f476115d4e"
         }
       }
     },
@@ -157,10 +157,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_bielefeld.geojson.gz",
-          "bytes": 320125,
-          "uncompressedBytes": 5756459,
-          "sha256": "7db1cf6a025ec438ccd256d3080019bab45432d5148dba8eff0c7306ffa5af3a",
-          "contentSha256": "95903c970532b9213d433fd062da2bbcdc0a18a8f6df36360a3f9c618b48d9ce"
+          "bytes": 320127,
+          "uncompressedBytes": 5756463,
+          "sha256": "a2e33602ffe27a68f7931b1bcd2197180e5593f876696681d6b304826b960704",
+          "contentSha256": "8c7d2fb9bbbbf8fa8f1a1228f56ff9c3d3ade18903b3d5e9eb057c22b1a0b1c4"
         }
       }
     },
@@ -198,10 +198,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_bochum.geojson.gz",
-          "bytes": 302594,
-          "uncompressedBytes": 5424042,
-          "sha256": "ecd6812ba2ac3361424c930e5c7be4ebcfcce97bbb0e7807a648d0aaf67555f5",
-          "contentSha256": "928cfda45f2b9fe2d2ef665e5b3f49c98c4d1bce1cb53d13bac32c90318c4a52"
+          "bytes": 302592,
+          "uncompressedBytes": 5424050,
+          "sha256": "f5ae4ced364bf67d312a34395a0108282e89282f2d8a75b5354ef0510927498a",
+          "contentSha256": "68d50a63f8414a2aa252207cf1cb8549f3f4281c7e811792431d03141bf43494"
         }
       }
     },
@@ -239,10 +239,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_bonn.geojson.gz",
-          "bytes": 393168,
-          "uncompressedBytes": 7155411,
-          "sha256": "112e77ad7c66502dd01bbf05f1e7059436cc0dc970c8e28f633e80f6398160e6",
-          "contentSha256": "d32a8403b7eb85b5f656a10f2a2da3e2b6d14b4cb4ffe180d92c32d94f5ddfbb"
+          "bytes": 393172,
+          "uncompressedBytes": 7155603,
+          "sha256": "31504de7f71b1efa61e7c569ff2649c23129aec654df12289b668c86aeba0398",
+          "contentSha256": "1ca1ffcaf1a80ebc3501ce49c180ad83591a8a6fd6d84a322b65ec642aeeaf9f"
         }
       }
     },
@@ -284,10 +284,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_braunschweig.geojson.gz",
-          "bytes": 236165,
-          "uncompressedBytes": 4308818,
-          "sha256": "9042ba7efd43ee96874d39d09601640e54ccce4453bd869a7cd29662afb93189",
-          "contentSha256": "e78a3e900acdcd5fba58d9a552db7e38e95788f87c4936ff9045962990f1663c"
+          "bytes": 236177,
+          "uncompressedBytes": 4308795,
+          "sha256": "c43473abefed03b246cf89671e9df4d6ff4118fe7642373b54df3abfb41025cd",
+          "contentSha256": "7267178c814bf7fa114e5ad83912c5c7d7b2148dcffc31b208a3317d82566690"
         }
       }
     },
@@ -331,10 +331,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_bremen.geojson.gz",
-          "bytes": 956259,
-          "uncompressedBytes": 18210846,
-          "sha256": "ee2f9366c4539493843f10c057e78fc2604348e636bf38cc5d0329f10067b089",
-          "contentSha256": "b4247facc9dd78d5f4449ecad2de5a6c79ab0cbcaf130ceb16872afa29e96e45"
+          "bytes": 956288,
+          "uncompressedBytes": 18210470,
+          "sha256": "cc8dd133940e131e1b0451112fd2dbcc59382e403152c202ffdb4e604a392509",
+          "contentSha256": "0e40698dbf4993421cc09b88373d3b22c930386dff734f0b438da088449e91a1"
         }
       }
     },
@@ -372,10 +372,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_dortmund.geojson.gz",
-          "bytes": 554117,
-          "uncompressedBytes": 10014996,
-          "sha256": "9799caf0aacafd5716f283e8992cec97b06276f9a854c46e04f5d74fb0aeb83c",
-          "contentSha256": "899b521e47fb0c2dc47281e3ed9ef266baa58c969e7b0f87b8d05efef57fc8eb"
+          "bytes": 554127,
+          "uncompressedBytes": 10015007,
+          "sha256": "5da8d379774179bf2221844455121bec640b8d547bf40b2eb448d566ec96a42b",
+          "contentSha256": "225344700c22e3f27c1dc129cd3f13d0b87a7a6631f50dcd2f1da22cf7a93788"
         }
       }
     },
@@ -419,10 +419,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_dresden.geojson.gz",
-          "bytes": 928505,
-          "uncompressedBytes": 17403760,
-          "sha256": "94b93c14b25bf36d4e6b882db8373f906541cab94de82e61e4383ebaf4d153d2",
-          "contentSha256": "94ee554b237fa2e5be78d6959ec93fec98b51bbe7df41242914caa1442896dea"
+          "bytes": 928566,
+          "uncompressedBytes": 17403960,
+          "sha256": "235198981431e5ce3bba2ce0f031a6d2728645d7f6aee4537e8aa1175bc2dd09",
+          "contentSha256": "9625327858ec47727a15ecadfeaaf4026153e573413cea241c306f85930e296e"
         }
       }
     },
@@ -460,10 +460,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_duesseldorf.geojson.gz",
-          "bytes": 710328,
-          "uncompressedBytes": 13100653,
-          "sha256": "38681077a3d5ee7b3be9107dfc1f65b581b1b61f111efd284c5649a0258110f3",
-          "contentSha256": "0b6663d014a11cda297e3a8a069dab718d2cd5ed7e2c41f4306b6080e4948da0"
+          "bytes": 710441,
+          "uncompressedBytes": 13100578,
+          "sha256": "f06d4f17a2403c314bd71f443a97e1dbcdc1d627caa7a7ac2c506cac175b5724",
+          "contentSha256": "b7fba3fbe7e802a29d2aa40edf3f4c07da3ca47a460f313817cfe4728f72b678"
         }
       }
     },
@@ -501,10 +501,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_duisburg.geojson.gz",
-          "bytes": 473641,
-          "uncompressedBytes": 8778536,
-          "sha256": "d8a4f72af1b4a44d9d0c20bd29ab8df4160260aceba706c6cbe942c3c14ea6ae",
-          "contentSha256": "1719c3deb93e696a6b787337ec4865f536a0c917069ca3a9609320b2ebc1b173"
+          "bytes": 473661,
+          "uncompressedBytes": 8776586,
+          "sha256": "a5167c63bdd961dc5103d2f1bdd9bafa4120980bc7a3ee12c5f9e613ab50d47f",
+          "contentSha256": "0490308cf5e8a75d34748e44c69cd8379b52c7e619d2aaa2a2b252338dc94b47"
         }
       }
     },
@@ -542,10 +542,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_essen.geojson.gz",
-          "bytes": 528477,
-          "uncompressedBytes": 9633067,
-          "sha256": "52c2c2ad20fa9260a8985a0fe3d0982f7385af465a3742023fdc7359dc0ff49a",
-          "contentSha256": "0c0b90f6f4a5d3abc1df794394ad62c3286626b5b854b43762a27dca4ba0a0bd"
+          "bytes": 528476,
+          "uncompressedBytes": 9632519,
+          "sha256": "d7f2de2324d3f4e752541b104cb7439a17d087eba9a234af62239a2c58216e42",
+          "contentSha256": "e6a81675eeee3832d8e023fe3a11ed35cec81e00a96dbf3a27c6774076d0732f"
         }
       }
     },
@@ -589,10 +589,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_frankfurt_am_main.geojson.gz",
-          "bytes": 1132048,
-          "uncompressedBytes": 20715454,
-          "sha256": "d83d0a14ca630a0ed33ec5bb0590570ec0c5a75d0c54a54f20b5945bec7b5f33",
-          "contentSha256": "3488d985089cc67799d3238c0b3793efe0a5ef261a814f141940bd64e7401f89"
+          "bytes": 1132030,
+          "uncompressedBytes": 20715478,
+          "sha256": "6b6bc15e240a51f7a36b1312141c41e79f8168d8a00a72c9889fa0a7313a8af3",
+          "contentSha256": "ab3a3353645b537cf737e3dc81322849e1f5f6735ac944acdc5c9ec97d513026"
         }
       }
     },
@@ -636,10 +636,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_hamburg.geojson.gz",
-          "bytes": 3066793,
-          "uncompressedBytes": 56499403,
-          "sha256": "ff678151bce4558f2be5c937d006d2a7b1f9669f3194d1ccc072785b29961143",
-          "contentSha256": "8c497545a09ffc7a6dcc7484a29991dae83b7b4b026e380731eb04101858f039"
+          "bytes": 3066764,
+          "uncompressedBytes": 56500036,
+          "sha256": "dd21a411c4b73b89cc1b2f15c166a089b7857892c941b3c04bcbee49d7b83374",
+          "contentSha256": "ed87e5d33ec04c56dde9e638b4ef01d6868976984545fca1010a9607406d7a8f"
         }
       }
     },
@@ -681,10 +681,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_hannover.geojson.gz",
-          "bytes": 949948,
-          "uncompressedBytes": 17635613,
-          "sha256": "690da149612e6f6c32a647014a4262d871b1e040bf6f845f28e7db8f6ca719c1",
-          "contentSha256": "15d73add621a44c5a4e17df30035f5f070ea0d43bc41780c165bfe4ad1f6bc1c"
+          "bytes": 949975,
+          "uncompressedBytes": 17635073,
+          "sha256": "ecca3e277643ff10408da21453eed97649a6d9bc157d245b6edfd2ade418986a",
+          "contentSha256": "d88d3bf7fe97773e3febe682bc71b4e5d9bab2682c816b2c841302f4edea34ca"
         }
       }
     },
@@ -728,10 +728,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_heilbronn.geojson.gz",
-          "bytes": 211659,
-          "uncompressedBytes": 3830638,
-          "sha256": "6e1068f32611fd461dd5db78256d6b7a7f542c4af41e572e662d8bdb9e587221",
-          "contentSha256": "64e106b8afc21b79d7f8aa3091f4105160173aafbfd96e737c4b174ff2d2c573"
+          "bytes": 211675,
+          "uncompressedBytes": 3830631,
+          "sha256": "c9b5499146437f8a1e187ed7a69df1618c15168da70b4110fc6f97ede151d5ca",
+          "contentSha256": "14fe257986e02abf5c5a1bac2f57b5bcc9f1c2eb4f654ad99c484cdb95e1cc6c"
         }
       }
     },
@@ -775,10 +775,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_karlsruhe.geojson.gz",
-          "bytes": 497804,
-          "uncompressedBytes": 9192921,
-          "sha256": "8f9e7c1cbb0a132c4fb791d8662629cd313ac0ae1248e11890e530e1efc58370",
-          "contentSha256": "3d58bbc291e611f033d2672fc9e66523bf9cd6a8369534096a2291b5baa1761d"
+          "bytes": 497805,
+          "uncompressedBytes": 9192111,
+          "sha256": "0d154f3f94fcf05110cd5f2e761dcd8a2ee67354065fb26fa882903584a08de5",
+          "contentSha256": "6fbcdeea8bfa6660a169e3dc602bf02684bb0830c73a53a2e3dfcfce5b701e84"
         }
       }
     },
@@ -816,10 +816,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_koeln.geojson.gz",
-          "bytes": 4652702,
-          "uncompressedBytes": 93522569,
-          "sha256": "e89edb928e4d4928a7627c0aa8450f03409bb86b2a9d2e941bd08b461ca7bf4f",
-          "contentSha256": "f1eddd6018c637ef3deeda8d9956abd498f21fdbaf96fb47dbe032db0c1d0549"
+          "bytes": 4631797,
+          "uncompressedBytes": 92741080,
+          "sha256": "da5e7e69332996f873014f14705715145f00d9ba9fdf4f0ad85961092b75448b",
+          "contentSha256": "d2c23c4a1c809b53b96f8aa6885547d9d271af5fed31d8ce1209c77830941320"
         }
       }
     },
@@ -863,10 +863,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_leipzig.geojson.gz",
-          "bytes": 830932,
-          "uncompressedBytes": 15613175,
-          "sha256": "f24de400f26cf0109bc25b2750171c7a7a0b743a187f80ee7388247125cd55cf",
-          "contentSha256": "203f7dc8a0f7a5be82b81a6f185d2592f633cc7f3840a3805c88c7539a534a1e"
+          "bytes": 830947,
+          "uncompressedBytes": 15613222,
+          "sha256": "c3c74a7d68320cba5532ca7c9ce53b1540d7591b652c676f73d66fbcf94a41a9",
+          "contentSha256": "97eac7ce7780808e9d29f08ba1e2067a97c45b0133ba788dee0c00163540be9e"
         }
       }
     },
@@ -910,10 +910,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_mannheim.geojson.gz",
-          "bytes": 401888,
-          "uncompressedBytes": 7360771,
-          "sha256": "c24eaf3166019984d1a49a4885d0978decffb3b0ba9fa0a4cc0b4027657bbb7d",
-          "contentSha256": "88d7f178ed1e948875cfa135ac19720eea57a668acca25fc60152d5832f4775d"
+          "bytes": 401878,
+          "uncompressedBytes": 7360397,
+          "sha256": "9624ed26c01ed612e68556279f4124ffde4a2f4008b32c1d79b4012df7f31494",
+          "contentSha256": "544dca05eba924ab1b0f6422df2a00a3f85aeb6a636a288db812b2c125dc1363"
         }
       }
     },
@@ -957,10 +957,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_muenchen.geojson.gz",
-          "bytes": 2169133,
-          "uncompressedBytes": 39986857,
-          "sha256": "f5bba7669965d58b7e6661f8facd1c22aa7a1c5c4c2cbbb8d392db17abdc44f5",
-          "contentSha256": "ffbb481f8527b1abbd097892d337156fd55bfce415432793b7d4f89244a79bd0"
+          "bytes": 2169106,
+          "uncompressedBytes": 39985215,
+          "sha256": "e1eb80ad8b3557718a0cd6fb05beb5906d218f377ce5ab99d44c6f314c5cf9d4",
+          "contentSha256": "1203c724e3f12524ac691ffc5dde101045205d5fbcc68c872219dd9d2bf11c84"
         }
       }
     },
@@ -998,10 +998,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_muenster.geojson.gz",
-          "bytes": 376968,
-          "uncompressedBytes": 6959293,
-          "sha256": "0f4360adec6c93b88113ca5b3eeb0dad5ba0ebfce8cff7e4dc25eed67893b7c9",
-          "contentSha256": "90573d161376f43a45a9764bda6811e9caf8aa0f7dbcf9bb9c97972ff791b01d"
+          "bytes": 376979,
+          "uncompressedBytes": 6958527,
+          "sha256": "d87381641d9d86e011992246f30ab781c0729417862a82d5e0f4c69aad4965d4",
+          "contentSha256": "f06e166bd1eef3b6ceb5e7024d21317b6abb806f825d02f720cb483564acebc5"
         }
       }
     },
@@ -1045,10 +1045,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_nuernberg.geojson.gz",
-          "bytes": 856141,
-          "uncompressedBytes": 15827880,
-          "sha256": "29b108cf3248796835a3803578e0d06937726b83db39414bce4f48d73303caa0",
-          "contentSha256": "737ddb63d8c9752d4c5535c4ae9a2377d4477706a2e300d6d01597c1e0fd3cdf"
+          "bytes": 856112,
+          "uncompressedBytes": 15828190,
+          "sha256": "fecf9decaa09a6c185e021df0e363ef5a3d40566693205b2683507522e8b2bba",
+          "contentSha256": "e433488df465b322f70e91fd18dcc7a4d1d4384cfd007a26fc1dbf74288e416d"
         }
       }
     },
@@ -1092,10 +1092,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_stuttgart.geojson.gz",
-          "bytes": 806063,
-          "uncompressedBytes": 14544281,
-          "sha256": "f50297cc41d507ca10a50fa5792ed498cabce0514773c4bbe0ae84d7677a8c2b",
-          "contentSha256": "a12cff68e47a1dffcd5247f02afdaf5f0de4316bbdcc6caedbe18b4301b32209"
+          "bytes": 806086,
+          "uncompressedBytes": 14544310,
+          "sha256": "f91c68f579e1f912e24dc3dd8c78ebe33c654c790eee8c77e16735475aba13e0",
+          "contentSha256": "8c04ad205c1c3e7cb9686caa2fe37b13d500b759aaf9c0c92b864fdaf968929c"
         }
       }
     },
@@ -1137,10 +1137,10 @@
         },
         "geojson": {
           "path": "out/output_all_years_wolfsburg.geojson.gz",
-          "bytes": 114404,
-          "uncompressedBytes": 2036432,
-          "sha256": "2a367beb584557c5b4f33e61b9729d9fc578e5dac810f7981fb2f5e99bc52ccb",
-          "contentSha256": "61f85f2dc950253d881327b9916deb8407f483f0306323b6007fa2dc729bab45"
+          "bytes": 114407,
+          "uncompressedBytes": 2036438,
+          "sha256": "c252a12fe7348cabd228137936bc5e8bf3b2e845c8d923d11e291f2bcbba412d",
+          "contentSha256": "4b2825724c42c9475c7e8d8f6e8002af3cef307146bb55dfd5309f2dc22d8725"
         }
       }
     },
@@ -1178,13 +1178,13 @@
         },
         "geojson": {
           "path": "out/output_all_years_wuppertal.geojson.gz",
-          "bytes": 307954,
-          "uncompressedBytes": 5457512,
-          "sha256": "9ace0e297f692271c14d9b1056e7007bc17cb00e472dcfc7f8d7a55b51102427",
-          "contentSha256": "8956c5dc70434f68a127eb1a4e29b82a0dacd394eabe6a0f516a398ecafe252d"
+          "bytes": 307953,
+          "uncompressedBytes": 5457516,
+          "sha256": "c117bf656935251296e42490c8163adc59507ecaecae924e3608609fca558363",
+          "contentSha256": "0b91c71aac7535556834350ae5a350000c6fc5f927f3530e7e3434b622fe4b9c"
         }
       }
     }
   ],
-  "fingerprint": "0c7eda0631afbc99bcde9b15a9259710492845bb0ab06e47ffb99feeb8d73e07"
+  "fingerprint": "b00aa28568d2b53b92af1be47a70dee7d2cc8e50ffa0306ab43ce31e3b07b05f"
 }

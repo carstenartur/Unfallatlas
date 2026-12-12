@@ -248,9 +248,14 @@ describe('Maven-owned automatic context-data pull-request contract', () => {
     expect(publish).not.toContain('origin "HEAD:${TARGET_BRANCH}"');
   });
 
-  test('uses an optional bot token without making publication failure destructive', () => {
+  test('uses the same optional bot token for Git pushes and pull-request API calls', () => {
     const workflow = fs.readFileSync(path.join(ROOT, '.github/workflows/enrich.yml'), 'utf8');
+    const checkout = workflow.match(/      - uses: actions\/checkout@[^\n]*\n([\s\S]*?)(?=\n      - )/);
+    const gitToken = checkout?.[1].match(/^          token: (.+)$/m)?.[1];
+    const apiToken = workflow.match(/^          GH_TOKEN: (.+)$/m)?.[1];
 
+    expect(gitToken).toBeDefined();
+    expect(gitToken).toBe(apiToken);
     expect(workflow).toContain(
       'GH_TOKEN: ${{ secrets.CONTEXT_DATA_PR_TOKEN || github.token }}',
     );

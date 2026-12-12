@@ -2094,10 +2094,10 @@
       "js/ua.stats.js": "9f9582556e60e7ff61b77b9880d1343786d1f3f12371f2bf7d96e12e32c76133",
       "js/ua.trend.js": "2bbb47165228ad8f564bb6ca18e34ce430b13ae236562108043b5a6815ff0012"
     },
-    "sourceDataFingerprint": "8f1aaaab3b28a6c6b67b4b27da47a6867428c36ea1d1884d3ce5f095fa004b77",
+    "sourceDataFingerprint": "24cf4103d2ea27fccd0f96da41246c0819874cc7548af569593644e392a7206b",
     "sourceFiles": {
-      "out/output_all_years_bonn.enrichment.meta.json.gz": "b5ee954d05aef80fd253371c8f12ab55f60d361b828d07a7820e57404a6f8744",
-      "out/output_all_years_bonn.geojson.gz": "112e77ad7c66502dd01bbf05f1e7059436cc0dc970c8e28f633e80f6398160e6",
+      "out/output_all_years_bonn.enrichment.meta.json.gz": "b0c0778cbcacd802e04cc5d38277602f23d9a12b201fc4dc5d4a44d9c7a50002",
+      "out/output_all_years_bonn.geojson.gz": "31504de7f71b1efa61e7c569ff2649c23129aec654df12289b668c86aeba0398",
       "out/poi_bonn.geojson.gz": "8bfd444ddb74494a0ef99c9dc745e7935d0a2f740660884338ca1fdd4d52ad12",
       "templates/gremien_bonn.json": "0c0500759ff70cbe76a70deab89529a5ec5e3ae790b2b430d0710aa480d02c8d"
     }
