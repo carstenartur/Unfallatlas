@@ -85,15 +85,23 @@ def main():
         # Unicode release locally in place of its network transport.
         linebreak = work / "linebreak"
         (linebreak / "src/classes-trie-data.js").unlink(missing_ok=True)
+        linebreak_ucd = next(item["ucd"] for item in SPEC["outputs"] if item["package"] == "linebreak")
+        linebreak_source = SPEC["sources"][linebreak_ucd]
+        base_url = linebreak_source["url"].rsplit("/", 1)[0] + "/"
+        linebreak_inputs = {
+            base_url + file: str(work / linebreak_ucd / file)
+            for file in linebreak_source["files"]
+        }
         linebreak_fetch = """
             import { readFileSync } from 'node:fs';
+            const inputs = JSON.parse(process.argv[1]);
             globalThis.fetch = async url => {
-              if (url !== 'https://www.unicode.org/Public/15.0.0/ucd/LineBreak.txt') throw new Error(url);
-              return new Response(readFileSync(process.argv[1]));
+              if (!Object.hasOwn(inputs, url)) throw new Error(url);
+              return new Response(readFileSync(inputs[url]));
             };
             await import('./src/generate_data.js');
         """
-        subprocess.run(["node", "--input-type=module", "-e", linebreak_fetch, str(work / "ucd15/LineBreak.txt")],
+        subprocess.run(["node", "--input-type=module", "-e", linebreak_fetch, json.dumps(linebreak_inputs)],
                        cwd=linebreak, check=True)
 
         subprocess.run(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"], cwd=fontkit, check=True)

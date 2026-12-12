@@ -19,12 +19,12 @@ test('binds three regenerated Unicode data resources to the delivered PDF and th
     const owner = sbom.dependencies.find(entry => entry.ref === 'urn:unfallatlas:vendor-asset:vendor/export/pdfmake.js');
     for (const record of records) {
       expect(record.spdx).toBe('Unicode-3.0');
-      const asPublished = record.ref.endsWith('classes.trie') ? '© 2022 Unicode®, Inc.' : '© 2019 Unicode®, Inc.';
+      const asPublished = record.ref.endsWith('classes.trie') ? '© 2026 Unicode®, Inc.' : '© 2019 Unicode®, Inc.';
       expect(record.copyright).toBe(asPublished);
       expect(record.licenseCopyright).toBe('Copyright © 1991-2026 Unicode, Inc.');
       const readme = fs.readFileSync(path.join(out, record.sourceNoticePath), 'utf8');
       expect(readme).toContain(asPublished);
-      expect(readme).toMatch(/For terms of use, see https?:..www.unicode.org\/terms_of_use.html/);
+      expect(readme).toMatch(/For terms of use(?: and license)?, see https?:..www.unicode.org\/terms_of_use.html/);
       expect(fs.readFileSync(path.join(out, record.path), 'utf8')).toContain('COPYRIGHT AND PERMISSION NOTICE');
       expect(owner.dependsOn).toContain(record.ref);
       expect(sbom.components.find(entry => entry['bom-ref'] === record.ref).licenses).toEqual([{ expression: 'Unicode-3.0' }]);

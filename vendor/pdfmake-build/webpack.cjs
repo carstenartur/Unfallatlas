@@ -5,7 +5,7 @@ const upstream = createRequire(path.join(process.cwd(), 'package.json'));
 const webpack = upstream('webpack');
 const config = upstream('./webpack.config.js');
 // The StringReplacePlugin inserts fresh random loader query strings into exactly
-// two Webpack module identifiers. Preserve the module numbers of pdfmake 0.3.15.
+// two Webpack module identifiers. Preserve the module numbers of pdfmake 0.3.16.
 config.optimization.moduleIds = false;
 config.plugins.push(new webpack.ids.DeterministicModuleIdsPlugin({maxLength: 3}));
 config.plugins.push({ apply(compiler) {
@@ -14,8 +14,8 @@ config.plugins.push({ apply(compiler) {
       const assigned = new Set();
       for (const mod of modules) {
         let id;
-        if (mod.resource === upstream.resolve('file-saver/dist/FileSaver.min.js')) id = 411;
-        if (mod.rootModule?.resource === upstream.resolve('./src/browser-extensions/index.js')) id = 912;
+        if (mod.resource === upstream.resolve('file-saver/dist/FileSaver.min.js')) id = 539;
+        if (mod.rootModule?.resource === upstream.resolve('./src/browser-extensions/index.js')) id = 882;
         if (id !== undefined) {
           if (assigned.has(id)) throw new Error('Ambiguous pdfmake module ' + id);
           assigned.add(id);
