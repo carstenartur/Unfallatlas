@@ -6,10 +6,12 @@ on:
     paths:
       - '.github/workflows/bonn-oparl-live.yml'
       - 'pom.xml'
+      - 'scripts/select-bonn-live-qa.cjs'
       - 'scripts/qa-bonn-political-context-live.js'
       - 'scripts/lib/bonn-live-cache-evidence.js'
       - 'tests/unit/bonnLiveCacheEvidence.test.js'
       - 'tests/unit/bonnOparlAcceptanceContract.test.js'
+      - 'tests/unit/bonnLiveChangeScope.test.js'
       - 'tests/unit/bonnPoliticalContextLive.test.js'
       - 'js/ua.ris-catalogue.js'
       - 'server/political-context/providers/bonnAllrisProvider.js'
@@ -45,6 +47,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
 
       - name: Set up Java 21 with Maven cache
@@ -57,6 +60,9 @@ jobs:
 
       - name: Run the Maven-owned public OParl acceptance
         env:
+          BONN_OPARL_FILTER_RUNTIME: ${{ github.event_name == 'pull_request' && '1' || '0' }}
+          BONN_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BONN_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PORTAL_SEARCH_TIMEOUT_MS: '20000'
           BONN_OPARL_MAX_PAGES: '300'
           BONN_OPARL_PAGE_LIMIT: '100'
@@ -72,5 +78,6 @@ jobs:
           path: |
             out/qa/bonn-political-context-live.json
             out/qa/bonn-ris-snapshot-live.json
+            out/qa/bonn-live-change-scope.json
           if-no-files-found: error
           retention-days: 14

@@ -6,13 +6,26 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { collectSnapshotEvidence } = require('../../scripts/lib/bonn-live-cache-evidence');
+const { selectLiveQa } = require('../../scripts/select-bonn-live-qa.cjs');
 const { writeRisSnapshot } = require('../../server/political-context/services/risSnapshot.js');
 const { createRisSnapshotSearch } = require('../../server/political-context/services/risSnapshotSearch.js');
 
 const ROOT = path.resolve(__dirname, '../..');
 const QA_DIR = path.join(ROOT, 'out', 'qa');
 const OUTPUT = path.join(QA_DIR, 'bonn-political-context-live.json');
-const LIVE_ENABLED = process.env.BONN_OPARL_LIVE === '1';
+const LIVE_REQUESTED = process.env.BONN_OPARL_LIVE === '1';
+let changeScope;
+if (LIVE_REQUESTED && process.env.BONN_OPARL_FILTER_RUNTIME === '1') {
+  changeScope = selectLiveQa();
+  fs.mkdirSync(QA_DIR, { recursive: true });
+  fs.writeFileSync(path.join(QA_DIR, 'bonn-live-change-scope.json'), JSON.stringify({
+    schemaVersion: 'unfallwerkbank.bonnLiveChangeScope.v1', ...changeScope,
+    reason: changeScope.required ? 'source-or-maven-contract-change' : 'runtime-only-update',
+    liveAcquisition: changeScope.required ? 'required' : 'not-required',
+  }, null, 2) + '\n');
+  if (!changeScope.required) console.log('[bonn-ris-live] Runtime-only update; public OParl acquisition is not required.');
+}
+const LIVE_ENABLED = LIVE_REQUESTED && changeScope?.required !== false;
 const LIVE_SCOPE = process.env.BONN_OPARL_LIVE_SCOPE || 'archive';
 const archiveTest = LIVE_ENABLED && LIVE_SCOPE === 'archive' ? test : test.skip;
 const snapshotTest = LIVE_ENABLED && LIVE_SCOPE === 'snapshot' ? test : test.skip;
@@ -20,7 +33,7 @@ const LIVE_TERMS = ['Adenauerallee', 'Radverkehr'];
 const SNAPSHOT_MAX_PAGES = 2;
 const ARCHIVE_TIMEOUT_MS = 20 * 60_000;
 
-if (LIVE_ENABLED && !['archive', 'snapshot'].includes(LIVE_SCOPE)) {
+if (LIVE_REQUESTED && !['archive', 'snapshot'].includes(LIVE_SCOPE)) {
   throw new Error(`Unknown Bonn live QA scope: ${LIVE_SCOPE}`);
 }
 
