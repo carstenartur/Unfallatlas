@@ -25,17 +25,20 @@
         "copyright": "© 2019 Unicode®, Inc."
       }
     },
-    "ucd15": {
-      "url": "https://www.unicode.org/Public/zipped/15.0.0/UCD.zip",
-      "sha256": "5fbde400f3e687d25cc9b0a8d30d7619e76cb2f4c3e85ba9df8ec1312cb6718c",
+    "ucd18": {
+      "url": "https://www.unicode.org/Public/18.0.0/ucd/UCD.zip",
+      "sha256": "7b3e555514060b92290d154f53655c5eb0fa62b16eb04c03434ff72d1a66a0d8",
       "files": {
-        "LineBreak.txt": "012bca868e2c4e59a5a10a7546baf0c6fb1b2ef458c277f054915c8a49d292bf"
+        "LineBreak.txt": "ae8cf1970c73f3f1a12d77852df96c4b2b1723ca8b388e36bb5739250c6849de",
+        "EastAsianWidth.txt": "a0cf29eacd00cfcaec4381c6b7c281685f18dbb4e7ff82b4076ccb342ca839aa",
+        "emoji/emoji-data.txt": "80d00f8e616a0ef27fd6b8de3b758c06383b5d917e2977709578e68baf733bf1",
+        "extracted/DerivedGeneralCategory.txt": "d6b151d2d40ee9b1876d26f417980f45ffae47b6055ccf7203cb31f07a030f94"
       },
       "notice": {
-        "file": "UCD-15.0.0-ReadMe.txt",
+        "file": "UCD-18.0.0-ReadMe.txt",
         "archivePath": "ReadMe.txt",
-        "sha256": "53672c0d0b5185e3cf04c8e970d544c3af81ae7c8eeba0b9cf6d355aa954ae1f",
-        "copyright": "© 2022 Unicode®, Inc."
+        "sha256": "b0ea442f29dee90584aacd3665a6e1ce87ffc917a4d31f34e1916d2d6f7f9205",
+        "copyright": "© 2026 Unicode®, Inc."
       }
     },
     "codepoints": {
@@ -47,8 +50,8 @@
       "sha256": "c4569c4b62679573de481cf78d88fbb64908a89c9d15fe66dac8dd6f74c04c9b"
     },
     "linebreak": {
-      "url": "https://codeload.github.com/devongovett/linebreaker/tar.gz/e60daad7b652ea0d33d9288f72b717de1928a739",
-      "sha256": "ca44c1d7cbc3b023c27c201385cea06e4b7a233878cc17db2c05200ae086b739"
+      "url": "https://codeload.github.com/devongovett/linebreaker/tar.gz/adeddafb83124dd4288975cb4e053807d114ca37",
+      "sha256": "22c3ec0cf6780bc821e9066254b1adbc3fe78b722a379eee599b209434fcafd8"
     },
     "fontkit": {
       "url": "https://codeload.github.com/foliojs/fontkit/tar.gz/811d374105e6e818fc411cd7604f81661f582b1b",
@@ -85,11 +88,11 @@
     {
       "file": "classes.trie",
       "package": "linebreak",
-      "ucd": "ucd15",
+      "ucd": "ucd18",
       "module": "src/classes-trie-data.js",
       "encoding": "uint8array",
-      "bytes": 4110,
-      "sha256": "c048ca832caad6834a5e49e7ece7e3779903563bbf45eef83454c1181ef7d701"
+      "bytes": 6179,
+      "sha256": "9df898e20a2f6b4b384f699dc6fac8d365a6ececa1aa4964a05feb94c83b2562"
     }
   ],
   "fontkitReproductionOnly": [

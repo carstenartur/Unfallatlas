@@ -156,19 +156,19 @@
       ]
     },
     "vendor/export/pdfmake.js": {
-      "unicodeDataManifestSha256": "c51c173d8a4f2694ee99fbdd97c983736adfc8d4f79537e9ee9f28674732ea6b",
-      "owner": "pkg:npm/pdfmake@0.3.15",
-      "bundleSha256": "a3453acc05b244d2a9264d1231abf7e53f869c56a834553046be56a514a7e0f6",
+      "unicodeDataManifestSha256": "d322e0c8d0a84dc7ab1d64bfe099561968ac11b45a44c17f360091db8ce3ef8f",
+      "owner": "pkg:npm/pdfmake@0.3.16",
+      "bundleSha256": "28badb36711234eadc7b7e02fbf645de1a33ded496db18fb975fd82d888a35e4",
       "lockFile": "vendor/pdfmake-build/npm-lock.json",
-      "lockSha256": "774707993a725893f1c7506bdbfa493394a51b2e56cb76804133b1f37b73af70",
-      "sourceMapSha256": "aa9d3452539f10bafe8661612431f9ec6b5fd4840454ab1caba5be4bad2f2baf",
-      "componentEvidenceSha256": "92ddfef97156d9758ee478e2fa6d32f6285f346b5449081ccac4960acfbe93e4",
+      "lockSha256": "b38883d37ba1c56e094f41b7163916c1c848a2bdccd26e69db697f5a4a2d7a56",
+      "sourceMapSha256": "2ac0f7778ecd85f64f90bfe71fc3357bec8eb018e669cc59aa10794f346df45e",
+      "componentEvidenceSha256": "af9a5c5fbd3fcc37eb8201f81605c180162f079547b0f94e4712b1d607cd6b91",
       "sourceMapPurls": [
         "pkg:npm/%40noble/ciphers@2.4.0",
         "pkg:npm/%40noble/hashes@2.4.0",
         "pkg:npm/%40pdfmake/svg-to-pdfkit@0.2.0",
         "pkg:npm/base64-js@1.5.1",
-        "pkg:npm/brotli@2.1.0",
+        "pkg:npm/brotli@2.2.0",
         "pkg:npm/buffer@6.0.3",
         "pkg:npm/core-js@3.51.0",
         "pkg:npm/dfa@2.0.0",
@@ -178,7 +178,7 @@
         "pkg:npm/file-saver@2.0.5",
         "pkg:npm/fontkit@3.0.0",
         "pkg:npm/ieee754@1.2.1",
-        "pkg:npm/linebreak@2.0.0",
+        "pkg:npm/linebreak@2.1.0",
         "pkg:npm/pdfkit@0.21.0",
         "pkg:npm/png-js@3.0.0",
         "pkg:npm/process@0.11.10",
@@ -242,6 +242,15 @@
           "spdx": "MIT",
           "licenseFile": "LICENSE",
           "licenseSha256": "f36671a5487c9c5050efacb58011c37c24c55a889803cb036cf9d9a6347c1e2d"
+        },
+        {
+          "purl": "pkg:npm/linebreak@2.1.0",
+          "lockPath": "node_modules/linebreak",
+          "resolved": "https://registry.npmjs.org/linebreak/-/linebreak-2.1.0.tgz",
+          "integrity": "sha512-OezxNZ76Pl1pycy1ozh0go/TgxP7jBpwArMbt9o2Hr4vYcDMsugQrkM8iMbby7M6Gc0KqshCu+8J+i/up/QFvA==",
+          "spdx": "MIT",
+          "licenseFile": "LICENSE",
+          "licenseSha256": "cf22b8198f0886a8d4626121579114f23141070e1fceab02ab3c1c361e163440"
         }
       ],
       "webpackRuntime": {
@@ -269,10 +278,10 @@
         "sha256": "56cb30504f924336749bdc5225fd1a91f1a98ddd53acf1c0cac461168f3b9524"
       },
       "brotliDecoder": {
-        "purl": "pkg:npm/brotli@2.1.0",
+        "purl": "pkg:npm/brotli@2.2.0",
         "lockPath": "node_modules/brotli",
         "sourceRepository": "https://github.com/devongovett/brotli.js",
-        "sourceRef": "4011e59a5c35bb602f3e97f114727aa662f795f7",
+        "sourceRef": "b382e31f2aec134a22003303c1e8aaa8bfe9ea43",
         "copyright": "Copyright 2013 Google Inc. All Rights Reserved.",
         "headerBytes": 599,
         "headerSha256": "e422ec4747a913fb1aa7aecf7826bb06bd49d1a0de0dca5ec55b6b06214af613",
@@ -281,7 +290,7 @@
         "licenseTextPath": "vendor/pdfmake-build/licenses/Apache-2.0.txt",
         "licenseTextSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
         "path": "vendor/licenses/components/pdfmake-brotli-decoder-Apache-2.0.txt",
-        "sha256": "caeb45b6a85fc2e620ca69709f09e7c62436a6164478fa3970f98894eb5f92a1",
+        "sha256": "f382501c4416f7e88b524be9a537d250a9c15c022f8a0d5f46a22d26e101d294",
         "files": {
           "dec/bit_reader.js": "612c25f6093f15d78e91bfbfc336993b10bbf09433b04d787eb8d6f4ab26a946",
           "dec/context.js": "fd2bf2528faf83626432281b39234cd73f527409c9eace2a0ad5e1fbba456389",
@@ -310,7 +319,7 @@
           "records": [
             {
               "ref": "urn:unfallatlas:vendor-source:pdfmake:brotli-port:huffman",
-              "component": "Google Brotli Huffman decoding tables adapted in brotli@2.1.0",
+              "component": "Google Brotli Huffman decoding tables adapted in brotli@2.2.0",
               "sourcePath": "node_modules/brotli/dec/huffman.js",
               "sourceSha256": "a3c25f6418e66ec04e2c1864fab88e06f590e9b6d76cd3f0fdd319523ed954c9",
               "sourceUrl": "https://github.com/google/brotli/blob/d9a74803fa884559879e3205cfe6f257a2d85519/brotli/dec/huffman.c",
@@ -322,7 +331,7 @@
             },
             {
               "ref": "urn:unfallatlas:vendor-source:pdfmake:brotli-port:streams",
-              "component": "Google Brotli memory streams adapted in brotli@2.1.0",
+              "component": "Google Brotli memory streams adapted in brotli@2.2.0",
               "sourcePath": "node_modules/brotli/dec/streams.js",
               "sourceSha256": "2d8ad89eeefa902519e12955e7d23efd10264248e6c46e506e4da7662c396716",
               "sourceUrl": "https://github.com/google/brotli/blob/d9a74803fa884559879e3205cfe6f257a2d85519/brotli/dec/streams.c",
@@ -637,7 +646,7 @@
       "command": "bash scripts/verify-docx-upstream.sh"
     },
     "vendor/export/pdfmake.js": {
-      "sha256": "a3453acc05b244d2a9264d1231abf7e53f869c56a834553046be56a514a7e0f6",
+      "sha256": "28badb36711234eadc7b7e02fbf645de1a33ded496db18fb975fd82d888a35e4",
       "command": "bash scripts/verify-pdfmake-upstream.sh"
     },
     "vendor/export/pdfmake-fonts.js": {

@@ -23,5 +23,10 @@
     "source": "LICENSE",
     "file": "webpack-project-MIT.txt",
     "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
+  },
+  "node_modules/linebreak": {
+    "source": "LICENSE",
+    "file": "linebreak-2.1.0.txt",
+    "sha256": "cf22b8198f0886a8d4626121579114f23141070e1fceab02ab3c1c361e163440"
   }
 }

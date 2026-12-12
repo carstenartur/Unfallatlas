@@ -2,9 +2,9 @@
 # Rebuild pdfmake's browser export, its source map and Roboto container.
 set -euo pipefail
 repo_root=$(cd "$(dirname "$0")/.." && pwd)
-commit=9c0d9c96a21e20b278547380a1ec9d9e6cb4b89a
-archive_sha=cced114d012c15f9e042b6a2419f8953388623e5520a34026c8c9253262da162
-lock_sha=774707993a725893f1c7506bdbfa493394a51b2e56cb76804133b1f37b73af70
+commit=48b49b60891c840227859f2a4d39c59955b802cf
+archive_sha=9e5975707eb6d1c087c57cf89307c9cca3ef8431723ef75b56a021ba5b907795
+lock_sha=b38883d37ba1c56e094f41b7163916c1c848a2bdccd26e69db697f5a4a2d7a56
 if (( $# > 2 )); then
   echo "Usage: bash scripts/verify-pdfmake-upstream.sh [local-source-archive [local-roboto-archive]]" >&2
   exit 2

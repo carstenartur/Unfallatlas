@@ -18,7 +18,7 @@ const svgRef = 'urn:unfallatlas:vendor-source:pdfmake:svg-to-pdfkit';
 const webpackPurl = 'pkg:npm/webpack@5.113.0';
 const webpackSourcePrefix = 'webpack://pdfmake/webpack/';
 const brotliRefPrefix = 'urn:unfallatlas:vendor-source:pdfmake:brotli-decoder:';
-const brotliPurl = 'pkg:npm/brotli@2.1.0';
+const brotliPurl = 'pkg:npm/brotli@2.2.0';
 const leafletImageAsset = 'vendor/leaflet-image/leaflet-image.js';
 const leafletImagePurl = 'pkg:npm/leaflet-image@0.4.0';
 const d3QueuePurl = 'pkg:npm/d3-queue@2.0.3';
@@ -356,7 +356,7 @@ test('publishes the Google copyright and Apache license for the six shipped Brot
       expect(license.path).toBe(records[0].path);
     }
     const noticeText = fs.readFileSync(path.join(root, records[0].path), 'utf8');
-    expect(noticeText).toContain('Brotli decoder files from brotli@2.1.0');
+    expect(noticeText).toContain('Brotli decoder files from brotli@2.2.0');
     expect(noticeText).toContain(copyright);
     for (const file of files) expect(noticeText).toContain(`dec/${file}\n`);
     const licenseStart = noticeText.indexOf('\n                                 Apache License\n');

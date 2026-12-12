@@ -52,8 +52,8 @@ Die derzeit abgedeckten Ausgaben sind:
 | Lock-Referenz | Paket | Eingabe | ausgelieferte Ausgabe |
 |---|---|---|---|
 | `export.docx.iife` | `docx@9.16.2` | `dist/index.iife.js` | `vendor/export/docx.js` |
-| `export.pdfmake.min` | `pdfmake@0.3.15` | `build/pdfmake.min.js` | `vendor/export/pdfmake.js` |
-| `export.pdfmake.font-container` | `pdfmake@0.3.15` | `build/vfs_fonts.js` | `vendor/export/pdfmake-fonts.js` |
+| `export.pdfmake.min` | `pdfmake@0.3.16` | `build/pdfmake.min.js` | `vendor/export/pdfmake.js` |
+| `export.pdfmake.font-container` | `pdfmake@0.3.16` | `build/vfs_fonts.js` | `vendor/export/pdfmake-fonts.js` |
 
 Alle drei Operationen sind bewusst als `byte-for-byte-copy` modelliert. Der
 Build bricht ab, wenn Version, Lockfile-Metadaten, Eingabepfad oder gelieferte
@@ -155,8 +155,8 @@ Die unabhängigen Signaturen und der vollständige Komponentennachweis sind offe
 
 ## Reproduktion des PDF-Bundles und der eingebetteten Schriftdateien
 
-Für `pdfmake@0.3.15` enthält der in npm benannte Git-Stand
-`9c0d9c96a21e20b278547380a1ec9d9e6cb4b89a` kein npm-Lockfile. Das separat
+Für `pdfmake@0.3.16` enthält der in npm benannte Git-Stand
+`48b49b60891c840227859f2a4d39c59955b802cf` kein npm-Lockfile. Das separat
 eingecheckte `vendor/pdfmake-build/npm-lock.json` fixiert die für die
 Reproduktion verwendeten Archivversionen und Integritäten. Es betrifft nur
 den optionalen Herstellerbuild. Die Zuordnung lässt sich mit den
@@ -165,7 +165,7 @@ den optionalen Herstellerbuild. Die Zuordnung lässt sich mit den
 Der Upstream-Loader `string-replace-webpack-plugin` vergibt bei jedem
 Build Zufallskennungen. Sie ändern die von Webpack erzeugten Modulnummern
 für FileSaver und den zusammengefassten Browser-Einstieg. Die Buildregel
-reserviert für genau diese beiden Module die Nummern 411 und 912 aus
+reserviert für genau diese beiden Module die Nummern 539 und 882 aus
 der veröffentlichten Version und verwendet den ursprünglichen dreistelligen
 Nummernraum. Bei einer fehlenden oder mehrdeutigen Zuordnung bricht sie ab.
 Quelltext und fertige Bundles werden dabei nicht nachträglich umgeschrieben.
@@ -190,8 +190,8 @@ auch den direkten Paket- und Lizenznachweis. Notice und CycloneDX führen den
 Hersteller-Lock je Bundle und Paket auf. Für `fflate@0.8.3` erscheinen daher
 der DOCX- und der PDF-Lock jeweils an ihrem Bundle.
 
-Die vier archivierten Lizenzdateien werden beim Neuaufbau mit den Originalen
-aus fünf npm-Paketen verglichen. Webpack 5.113.0 und expose-loader 5.0.1
+Die fünf archivierten Lizenzdateien werden beim Neuaufbau mit den Originalen
+aus sechs npm-Paketen verglichen. Webpack 5.113.0 und expose-loader 5.0.1
 liefern denselben MIT-Hinweis bytegleich aus. Der exakte SVG-to-PDFKit-Fork
 besitzt eine eigene CycloneDX-Dateireferenz mit Quell- und Lizenzhash.
 
@@ -248,7 +248,7 @@ die erzeugten Browser-Module byteweise. Der USE-Originalhinweis nennt Mozilla
 und Google. Die Unicode-Kategorien und -Zerlegungen in diesen Modulen haben
 eigene Herkunftsnachweise.
 
-Sechs Dateien aus `brotli@2.1.0` tragen denselben Apache-2.0-Lizenzhinweis
+Sechs Dateien aus `brotli@2.2.0` tragen denselben Apache-2.0-Lizenzhinweis
 mit Copyright von Google Inc. aus dem Jahr 2013. Der Seitenbuild vergleicht
 diese Dateien bytegenau mit den in der PDF-Source-Map enthaltenen Quellen.
 Der Hersteller-Lock fixiert das npm-Archiv und die Policy bindet die
@@ -332,15 +332,20 @@ Für beide Kartenbibliotheken stehen die unabhängigen Signaturen aus.
 Drei generierte Unicode-Ressourcen des PDF-Exporters sind aus Originaldaten
 reproduziert. `unicode-properties@2.0.2` erzeugt aus den 13 UCD-12.0.0-Dateien
 in `codepoints@1.3.0` die Dateien `data.trie` (12.355 Bytes) und `data.js`
-(2.556 Bytes). `linebreak@2.0.0` erzeugt aus `LineBreak.txt` von UCD 15.0.0
-eine als JavaScript-Datendatei verpackte Trie-Struktur (4.110 Bytes).
+(2.556 Bytes). Das im Browser-Bundle enthaltene `linebreak@2.1.0` erzeugt
+aus `LineBreak.txt`, `EastAsianWidth.txt`, `emoji/emoji-data.txt` und
+`extracted/DerivedGeneralCategory.txt` von UCD 18.0.0 eine als
+JavaScript-Datendatei verpackte Trie-Struktur (6.179 Bytes). Der Anwendungs-Lock
+enthält `linebreak@2.2.0`; dessen generierte Unicode-Daten stimmen byteweise
+mit denen des Hersteller-Bundles überein. Beide Versionen bleiben über ihre
+jeweiligen Locks eindeutig zugeordnet.
 Nach `npm ci` wiederholt `python3 scripts/reproduce-pdf-unicode.py` die
 ursprünglichen Generatoren mit den gepinnten Quellen. Der Seitenbuild bindet
 die Daten aus den installierten Paketmodulen an die PDF-Source-Map und das
 ausgelieferte minifizierte Bundle. Notice und SBOM binden die
 [Unicode-Lizenz](https://www.unicode.org/license.txt) ein. Die mitgelieferten
-Original-Readmes nennen für UCD 12.0.0 © 2019 Unicode®, Inc. und für UCD 15.0.0
-© 2022 Unicode®, Inc. Der archivierte Lizenztext nennt Copyright 1991–2026.
+Original-Readmes nennen für UCD 12.0.0 © 2019 Unicode®, Inc. und für UCD 18.0.0
+© 2026 Unicode®, Inc. Der archivierte Lizenztext nennt Copyright 1991–2026.
 
 Das Maven-Profil `vendor-upstream-rebuild` baut außerdem die drei Tries und
 die indische und USE-Zustandsmaschine aus Fontkit 3.0.0 nach und prüft die
