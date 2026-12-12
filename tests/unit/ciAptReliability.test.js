@@ -148,6 +148,31 @@ describe('CI package installation reliability', () => {
     }
   });
 
+  test('official-only recovery refreshes the existing GitHub runner mirror-list transport', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ua-runner-apt-'));
+    try {
+      const sources = path.join(dir, 'sources.list.d');
+      fs.mkdirSync(sources);
+      const runnerList = path.join(dir, 'apt-mirrors.txt');
+      fs.writeFileSync(runnerList, 'https://azure.archive.ubuntu.com/ubuntu\tpriority:1\n'
+        + 'https://archive.ubuntu.com/ubuntu\tpriority:2\nhttps://security.ubuntu.com/ubuntu\tpriority:3\n');
+      const source = path.join(sources, 'ubuntu.sources');
+      const originalSource = `URIs: mirror+file:${runnerList}\nSuites: resolute resolute-updates resolute-security\n`
+        + 'Components: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n';
+      fs.writeFileSync(source, originalSource);
+      const script = path.join(ROOT, 'scripts/configure-ubuntu-mirrors.sh');
+      execFileSync('sh', [script, dir]);
+      expect(fs.readFileSync(runnerList, 'utf8')).toContain('mirrors.edge.kernel.org');
+      execFileSync('sh', [script, dir], { env: { ...process.env, UNFALLATLAS_APT_OFFICIAL_ONLY: '1' } });
+      expect(fs.readFileSync(runnerList, 'utf8')).not.toContain('mirrors.edge.kernel.org');
+      expect(fs.readFileSync(runnerList, 'utf8')).toContain('https://archive.ubuntu.com/ubuntu');
+      expect(fs.readFileSync(source, 'utf8')).toBe(originalSource);
+      for (const list of ['ua-ubuntu-mirrors.txt', 'apt-security-mirrors.txt']) {
+        expect(fs.readFileSync(path.join(dir, list), 'utf8')).not.toContain('mirrors.edge.kernel.org');
+      }
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
+
   test('application Docker APT layers retry transient mirrors, bound connections and verify binaries', () => {
     const applicationDockerfile = read('Dockerfile');
 

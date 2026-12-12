@@ -55,9 +55,12 @@ function installBrowsers(requestedBrowsers = ['chromium']) {
   }
   process.stdout.write(`[playwright-install] $ ${display(process.execPath, args)}\n`);
 
-  const result = spawnSync(process.execPath, args, {
+  const deadline = Date.now() + PLAYWRIGHT_INSTALL_TIMEOUT_MS;
+  const options = {
     cwd: ROOT,
-    stdio: 'inherit',
+    stdio: withSystemDependencies ? ['inherit', 'pipe', 'pipe'] : 'inherit',
+    encoding: 'utf8',
+    maxBuffer: 16 * 1024 * 1024,
     shell: false,
     timeout: PLAYWRIGHT_INSTALL_TIMEOUT_MS,
     killSignal: 'SIGTERM',
@@ -67,7 +70,46 @@ function installBrowsers(requestedBrowsers = ['chromium']) {
         process.env.PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT
         || DEFAULT_DOWNLOAD_CONNECTION_TIMEOUT_MS,
     },
-  });
+  };
+  const runInstall = (timeout) => {
+    const result = spawnSync(process.execPath, args, { ...options, timeout });
+    // Capture only explicitly requested APT provisioning so an expired mirror
+    // index can be recognised. Keep both streams in the job's diagnostics.
+    if (result.stdout) process.stdout.write(result.stdout);
+    if (result.stderr) process.stderr.write(result.stderr);
+    return result;
+  };
+  let result = runInstall(PLAYWRIGHT_INSTALL_TIMEOUT_MS);
+  const aptNotFound = /(?:^|\n)E:\s+Failed to fetch\s+(?:https?:\/\/\S+\/ubuntu\/|mirror\+file:\/etc\/apt\/(?:apt-mirrors|ua-ubuntu-mirrors|apt-security-mirrors)\.txt\/)\S+[^\r\n]*\b404\b/i
+    .test(`${result.stdout || ''}\n${result.stderr || ''}`);
+  if (withSystemDependencies && !result.error && result.status !== 0 && aptNotFound) {
+    // A mirror can serve a valid but stale index whose .deb files have already
+    // disappeared. Re-running against that mirror repeats the same failure.
+    // Restore official mirrors once; Playwright then refreshes their indexes.
+    const remaining = () => Math.max(0, deadline - Date.now());
+    if (remaining() === 0) {
+      throw new Error(`[playwright-install] Browser installation exceeded ${PLAYWRIGHT_INSTALL_TIMEOUT_MS} ms.`);
+    }
+    process.stderr.write('[playwright-install] Ubuntu package returned 404; retrying once with refreshed official mirrors.\n');
+    const configure = path.join(ROOT, 'scripts/configure-ubuntu-mirrors.sh');
+    const isRoot = typeof process.getuid === 'function' && process.getuid() === 0;
+    const reset = spawnSync(isRoot ? 'sh' : 'sudo', isRoot ? [configure]
+      : ['-n', 'env', 'UNFALLATLAS_APT_OFFICIAL_ONLY=1', 'sh', configure], {
+      cwd: ROOT,
+      stdio: 'inherit',
+      shell: false,
+      timeout: Math.max(1, Math.min(30_000, remaining())),
+      killSignal: 'SIGTERM',
+      env: { ...process.env, UNFALLATLAS_APT_OFFICIAL_ONLY: '1' },
+    });
+    if (reset.error || reset.status !== 0) {
+      throw new Error('[playwright-install] Could not restore official Ubuntu mirrors.', { cause: reset.error });
+    }
+    if (remaining() === 0) {
+      throw new Error(`[playwright-install] Browser installation exceeded ${PLAYWRIGHT_INSTALL_TIMEOUT_MS} ms.`);
+    }
+    result = runInstall(Math.max(1, remaining()));
+  }
 
   if (result.error) {
     if (result.error.code === 'ETIMEDOUT') {
