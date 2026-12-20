@@ -167,3 +167,15 @@ Die [servergestützte Recherche in weiteren Ratsportalen](server/political-conte
 ## Verwandte Projekte
 
 Eine Anregung für die Darstellung von Ratsvorgängen auf der Karte war der [Ratsatlas Bonn](https://github.com/daimpad/ratsatlas-bonn).
+
+### Schulstraßen vergleichen
+
+In der Werkbank berechnet `UA.SchoolStreet.compare(rows)` aus sechs aggregierten
+Beobachtungen die Unfallraten je Million Durchfahrten. Das ausführbare Beispiel
+steht in [den Testdaten](tests/unit/ua.school_street.test.js). Für school, control
+und diversion jeweils before und after mit ISO-Daten, Gebiet, Unfallzahl,
+Durchfahrten und Beleg angeben. Fehlende Zählungen als null kennzeichnen.
+schoolAdjusted und diversionAdjusted ziehen jeweils die Änderung im Kontrollgebiet
+ab. Eine Zunahme auf der Ausweichstrecke ist ein Prüfhinweis. Vor Interpretation
+Gebietsüberschneidungen, Zählabdeckung, Vortrends, Ferien und kleine Fallzahlen
+prüfen. Die Differenzen allein belegen keine Wirkung.
