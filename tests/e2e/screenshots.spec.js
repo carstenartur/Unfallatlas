@@ -671,7 +671,7 @@ test.describe('Werkbank V2 – Dokumentations-Screenshots', () => {
     const detail = page.locator('.site-discovery-detail');
     await expect(detail.getByRole('heading', { name: 'Aegidientorplatz – westlicher Bereich' })).toBeVisible();
     const evaluation = detail.locator('.site-evaluation');
-    await evaluation.locator('summary').click();
+    await evaluation.locator(':scope > summary').click();
     await expect(evaluation.getByRole('link')).toHaveAttribute('href', /^https:\/\/www\.hannover\.de\/.+Aegidientorplatz-bleibt$/);
     await expect(evaluation).toContainText('In Betrieb seit 2026-03');
     await expect(evaluation).toContainText('Wirkung offen.');
