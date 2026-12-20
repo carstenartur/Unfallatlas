@@ -318,8 +318,8 @@ test.describe.serial('README screenshot deep links – published application', (
         }
         if (scenario.expected.implementationMonth) {
           const review = page.locator('#siteDiscoveryPanel .site-evaluation');
-          await expect(review.locator('summary')).toBeVisible({timeout: 60000});
-          await review.locator('summary').click();
+          await expect(review.locator(':scope > summary')).toBeVisible({timeout: 60000});
+          await review.locator(':scope > summary').click();
           await expect(review).toContainText('In Betrieb seit ' + scenario.expected.implementationMonth);
           await expect(review.getByRole('link', {name: /Aegidientorplatz|Rechtsabbiegespuren/})).toHaveAttribute('href', /^https:\/\/www\.hannover\.de\//);
         }
