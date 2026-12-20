@@ -170,6 +170,8 @@ Eine Anregung für die Darstellung von Ratsvorgängen auf der Karte war der [Rat
 
 ### Schulstraßen vergleichen
 
+Unter **Wirkungskontrolle → Schulstraße mit Kontrollgebiet vergleichen** lässt sich die JSON-Vorlage lokal ausfüllen. Die Daten werden beim Schließen der Seite verworfen.
+
 In der Werkbank berechnet `UA.SchoolStreet.compare(rows)` aus sechs aggregierten
 Beobachtungen die Unfallraten je Million Durchfahrten. Das ausführbare Beispiel
 steht in [den Testdaten](tests/unit/ua.school_street.test.js). Für school, control

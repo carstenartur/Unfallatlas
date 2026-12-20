@@ -281,6 +281,7 @@
     box.className = 'site-evaluation';
     box.append(element('summary','Wirkungskontrolle'));
     container.append(box);
+    UA.SchoolStreet?.render(box);
     if (active) {
       const info = element('p','In Betrieb seit ' + active.date + ' · ');
       if (documented) {

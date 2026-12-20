@@ -18,3 +18,19 @@ test('Schulstraße und Ausweichstrecke relativ zum Vergleichsgebiet', () => {
   assert.throws(() => compare(rows.slice(1)));
   assert.throws(() => compare(rows.map(r => ({...r, area: 'X'}))));
 });
+
+test('Lokale Eingabe zeigt Ergebnisse und entfernt veraltete Werte', () => {
+  const {JSDOM} = require('jsdom');
+  const dom = new JSDOM('<main></main>', {runScripts: 'outside-only'});
+  const {window} = dom;
+  window.eval(fs.readFileSync('js/ua.school_street.js', 'utf8'));
+  const box = window.document.querySelector('main');
+  window.UA.SchoolStreet.render(box);
+  const input = box.querySelector('textarea');
+  input.value = JSON.stringify(rows);
+  box.querySelector('button').click();
+  assert.match(box.textContent, /Schulstraße -4/);
+  input.dispatchEvent(new window.Event('input'));
+  assert.equal(box.querySelector('[role=status]').textContent, '');
+  dom.window.close();
+});
