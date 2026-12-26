@@ -133,7 +133,7 @@
     "leaflet.heat": "1.0.1",
     "leaflet.markercluster": "2.0.0",
     "pdfmake": "0.3.16",
-    "proj4": "2.23.0"
+    "proj4": "2.23.1"
   },
   "overrides": {
     "@grpc/grpc-js": "1.14.7",
