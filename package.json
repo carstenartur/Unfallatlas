@@ -137,7 +137,7 @@
   },
   "overrides": {
     "@grpc/grpc-js": "1.14.7",
-    "ip-address": "10.7.7",
+    "ip-address": "10.7.8",
     "parse5@7": "8.1.1",
     "protobufjs": "7.6.6"
   }
