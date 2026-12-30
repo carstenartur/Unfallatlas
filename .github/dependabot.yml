@@ -24,6 +24,8 @@ updates:
 
   - package-ecosystem: "github-actions"
     directory: "/"
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "sunday"
@@ -35,6 +37,8 @@ updates:
 
   - package-ecosystem: "maven"
     directory: "/analysis-service"
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "sunday"
@@ -54,6 +58,8 @@ updates:
 
   - package-ecosystem: "docker"
     directory: "/analysis-service"
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "sunday"
