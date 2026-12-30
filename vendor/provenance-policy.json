@@ -136,7 +136,7 @@
         {
           "start": "\tvar import_events = (/* @__PURE__ */ __commonJSMin(",
           "end": "\t/**\n\t* @license MIT\n\t* Adapted from stream-browserify",
-          "licenseFile": "node_modules/events/LICENSE",
+          "licenseFile": "vendor/pdfmake-build/licenses/events-3.3.0.txt",
           "record": {
             "ref": "urn:unfallatlas:vendor-source:docx:events-emitter",
             "component": "EventEmitter browser polyfill in the DOCX packer",

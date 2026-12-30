@@ -28,5 +28,20 @@
     "source": "LICENSE",
     "file": "linebreak-2.1.0.txt",
     "sha256": "cf22b8198f0886a8d4626121579114f23141070e1fceab02ab3c1c361e163440"
+  },
+  "node_modules/events": {
+    "source": "LICENSE",
+    "file": "events-3.3.0.txt",
+    "sha256": "631987b7616a325a5b97566c232418481ddf7dbb5ecadefb991e791876cc2599"
+  },
+  "node_modules/process": {
+    "source": "LICENSE",
+    "file": "process-0.11.10.txt",
+    "sha256": "59a400d04c5078579acc27ddd6452c1bdf763f9506e01364700935fbb1a7c91b"
+  },
+  "node_modules/buffer": {
+    "source": "LICENSE",
+    "file": "buffer-6.0.3.txt",
+    "sha256": "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6"
   }
 }
