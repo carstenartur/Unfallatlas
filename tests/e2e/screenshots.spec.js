@@ -398,6 +398,8 @@ test.describe('Werkbank V2 – Dokumentations-Screenshots', () => {
   });
 
   test('07 Export-Modal', async ({ page }) => {
+    // Allow time for data loading and the separate 30 s export deadline.
+    test.setTimeout(60000);
     await loadPage(page);
     await waitForCities(page);
     await waitForScreenshotReady(page, {
