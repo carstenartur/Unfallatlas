@@ -2,10 +2,10 @@
 # Rebuild the published docx browser bundle using the supplier's source and npm lock.
 set -euo pipefail
 repo_root=$(cd "$(dirname "$0")/.." && pwd)
-commit=8fed97ef529a6e467fc23cf07d41c07f15823df7
-archive_sha=fdec609da233ac73dd2117295773e94aac45e870c5c6d50e12ab37723c9ee10e
-lock_sha=c294e545661f1a5739767a411995768ff5df42735e46bc844b09eabe8b953e33
-bundle_sha=1280b200b7384c883a64e524ec9281c09e92d3e0016d459d1f58a2c30b62ec0a
+commit=72ff3427646e3a156a43aa589c6c22cc60ca8912
+archive_sha=7d5383599570ddafafe9ebc9b71a07228e1d43d2a169d6c0fa8e63af2babef24
+lock_sha=143de5a9b5c5205ba21863de5613e2263f2890e66a04e427e131e5b8e756db63
+bundle_sha=76024f20a0ae5d0db562a9f3a19dc79d2ae8f942cae71967a89f2faa409ca513
 check_hash() {
   printf '%s  %s\n' "$1" "$2" | sha256sum --check --status
 }
