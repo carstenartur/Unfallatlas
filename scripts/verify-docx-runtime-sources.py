@@ -9,8 +9,8 @@ from pathlib import Path
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-BABEL_LICENSE_ARCHIVE = "https://registry.npmjs.org/@babel/runtime/-/runtime-7.28.6.tgz"
-BABEL_LICENSE_INTEGRITY = "sha512-05WQkdpL9COIMz4LjTxGpPNCdlpyimKppYNoJ5Di5EUObifl8t4tuLuUBBZEpoLYOmfvIWrsp9fCl0HoPRVTdA=="
+BABEL_LICENSE_ARCHIVE = "https://registry.npmjs.org/@babel/runtime/-/runtime-8.0.8.tgz"
+BABEL_LICENSE_INTEGRITY = "sha512-dEu8nGlRqjsJsvviUUoSMfcRHpwomCiRlXsc2mPfJ79+ffTpDm+JtfUtTMzUrqCApHQnCsVPD3gT1ZT8RgBRCQ=="
 
 
 def download(url):
@@ -61,17 +61,17 @@ def main():
     verify_packer_sources(inventory["attributedSections"], Path.cwd())
     runtimes = inventory["generatedRuntimes"]
     for runtime in runtimes:
-        if runtime["component"] == "rolldown@1.2.18":
+        if runtime["component"] == "rolldown@1.3.4":
             licenses = npm_files(
                 runtime["sourceArchive"], runtime["sourceIntegrity"], ["LICENSE", "THIRD-PARTY-LICENSE"]
             )
             sources = {runtime["modules"][0]["sourcePath"]: download(runtime["sourceUrl"])}
-        elif runtime["component"] == "@oxc-project/runtime@0.156.0":
+        elif runtime["component"] == "@oxc-project/runtime@0.160.0":
             paths = [module["sourcePath"] for module in runtime["modules"]]
             sources = npm_files(
-                runtime["sourceArchive"], runtime["sourceIntegrity"], ["LICENSE", "README.md", *paths]
+                runtime["sourceArchive"], runtime["sourceIntegrity"], ["LICENSE", "LICENSE-esbuild", "README.md", *paths]
             )
-            licenses = {name: sources[name] for name in ["LICENSE", "README.md"]}
+            licenses = {name: sources[name] for name in ["LICENSE", "LICENSE-esbuild", "README.md"]}
             babel = npm_files(BABEL_LICENSE_ARCHIVE, BABEL_LICENSE_INTEGRITY, ["LICENSE"])
             licenses["@babel/runtime LICENSE"] = babel["LICENSE"]
         else:

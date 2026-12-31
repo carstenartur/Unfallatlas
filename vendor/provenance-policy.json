@@ -12,11 +12,11 @@
   "trustedVendorBuilders": [],
   "verifiedBundleInventories": {
     "vendor/export/docx.js": {
-      "owner": "pkg:npm/docx@9.16.2",
-      "bundleSha256": "1280b200b7384c883a64e524ec9281c09e92d3e0016d459d1f58a2c30b62ec0a",
+      "owner": "pkg:npm/docx@9.23.0",
+      "bundleSha256": "76024f20a0ae5d0db562a9f3a19dc79d2ae8f942cae71967a89f2faa409ca513",
       "lockFile": "vendor/docx-build/npm-lock.json.gz",
-      "lockSha256": "c294e545661f1a5739767a411995768ff5df42735e46bc844b09eabe8b953e33",
-      "componentEvidenceSha256": "42bf862ebbf706610c58d9c7c60ba1e8643fece0cc15f34db175810ca8b3163e",
+      "lockSha256": "143de5a9b5c5205ba21863de5613e2263f2890e66a04e427e131e5b8e756db63",
+      "componentEvidenceSha256": "c58fbe52a888c69dbdef347cb40c58d4bdaeffb979557fbbc9b3a8c0c64beb1e",
       "modules": [
         "node_modules/fflate/esm/browser.js",
         "node_modules/nanoid/non-secure/index.js",
@@ -44,68 +44,68 @@
       ],
       "generatedRuntimes": [
         {
-          "component": "rolldown@1.2.18",
-          "sourceArchive": "https://registry.npmjs.org/rolldown/-/rolldown-1.2.18.tgz",
-          "sourceIntegrity": "sha512-C1uuT3UR60SShuCaPQFAAZyefJCWZlAKB02BV3BuPE2Rs4fevRQltEKoFO2tV5W9/eJhU5RieV6vJj3euulfNQ==",
+          "component": "rolldown@1.3.4",
+          "sourceArchive": "https://registry.npmjs.org/rolldown/-/rolldown-1.3.4.tgz",
+          "sourceIntegrity": "sha512-p2rq4bfBmF0M6yaR8+A89fbkBQynZI2fxUW4G07eq9kpctAkpo7q5BZ4X4Mo4XZ7HHROu33cX9PeopUFN6u+2Q==",
           "spdx": "MIT",
           "licenseFile": "vendor/docx-build/rolldown-runtime-notices.txt",
           "path": "vendor/licenses/components/docx-rolldown-runtime-notices.txt",
-          "sha256": "7df0da75537e780a5eb5de672138a4f28e8f00a9870b6de73629f8ce41fe739b",
+          "sha256": "f31f643d796f3ea9273663889b3d7e5da78d7e580a6443816cdaec863a9f19f7",
           "modules": [
             {
               "label": "\\0rolldown/runtime.js",
               "sourcePath": "crates/rolldown/src/runtime/runtime-base.js",
-              "sourceSha256": "dce431abd7483c7b92a675b41958d6a2a2c8b13d2b13ee546a34935da7c7676d"
+              "sourceSha256": "368ab3213e55206479b1960c2402c6b6f9e7ad8e202e5e4f50390e32c7203e66"
             }
           ],
-          "sourceUrl": "https://raw.githubusercontent.com/rolldown/rolldown/f9a49d6adff486e21b3cec60db4d291f1fa4d8f2/crates/rolldown/src/runtime/runtime-base.js"
+          "sourceUrl": "https://raw.githubusercontent.com/rolldown/rolldown/7b6091df36258c6c908243ec15549872275e4413/crates/rolldown/src/runtime/runtime-base.js"
         },
         {
-          "component": "@oxc-project/runtime@0.156.0",
-          "sourceArchive": "https://registry.npmjs.org/@oxc-project/runtime/-/runtime-0.156.0.tgz",
-          "sourceIntegrity": "sha512-6C8Bl8OZJJKYJFbo2l9Qjn8WGi0OW1mmiErR0b+n8684ZLXegZZ2Ul4LW5aoapIX0a2ri2nIDz4RpCgRleb04w==",
+          "component": "@oxc-project/runtime@0.160.0",
+          "sourceArchive": "https://registry.npmjs.org/@oxc-project/runtime/-/runtime-0.160.0.tgz",
+          "sourceIntegrity": "sha512-6XWuvmQVELB5jlf3CR0dXt5ZjJn9lKWJBy2BetZNU9CbYIvDdqWGZRoVtDhF0jb2TaW8GWx+TawTRQpPPfBSvA==",
           "spdx": "MIT",
           "licenseFile": "vendor/docx-build/oxc-runtime-notices.txt",
           "path": "vendor/licenses/components/docx-oxc-runtime-notices.txt",
-          "sha256": "0e80fa6ef13ae6db0622b1a23c1b6053cb6273a6cabaf349a38a50bc9b6b55b1",
+          "sha256": "f3940d1a708517724cbf33e510cd365216043f7004b4ef60f137ce864e38a296",
           "modules": [
             {
-              "label": "\\0@oxc-project+runtime@0.156.0/helpers/esm/typeof.js",
+              "label": "\\0@oxc-project+runtime@0.160.0/helpers/esm/typeof.js",
               "sourcePath": "src/helpers/esm/typeof.js",
               "sourceSha256": "928bcbbdf74fe24ed7486e7f982c4389c1859886b3ed904ebd2677f22193b57a"
             },
             {
-              "label": "\\0@oxc-project+runtime@0.156.0/helpers/esm/toPrimitive.js",
+              "label": "\\0@oxc-project+runtime@0.160.0/helpers/esm/toPrimitive.js",
               "sourcePath": "src/helpers/esm/toPrimitive.js",
-              "sourceSha256": "9660291e71923cb5ff9aaaa1de354515c26e3220cba56ac5d21b806f23875545"
+              "sourceSha256": "76e21cf10d872318c2da87c378a935dab0668c9604eaaad03cea689f7acc7f50"
             },
             {
-              "label": "\\0@oxc-project+runtime@0.156.0/helpers/esm/toPropertyKey.js",
+              "label": "\\0@oxc-project+runtime@0.160.0/helpers/esm/toPropertyKey.js",
               "sourcePath": "src/helpers/esm/toPropertyKey.js",
               "sourceSha256": "7f0000acc9c9cf7594b412095be66cdc59066b25458a16fe1434fd00cff478e7"
             },
             {
-              "label": "\\0@oxc-project+runtime@0.156.0/helpers/esm/defineProperty.js",
+              "label": "\\0@oxc-project+runtime@0.160.0/helpers/esm/defineProperty.js",
               "sourcePath": "src/helpers/esm/defineProperty.js",
               "sourceSha256": "2bad7c96ee851cf2cfe1320a54fd88dd5f769a7faf8bd92d60c9f2e6d1e381dd"
             },
             {
-              "label": "\\0@oxc-project+runtime@0.156.0/helpers/esm/objectSpread2.js",
+              "label": "\\0@oxc-project+runtime@0.160.0/helpers/esm/objectSpread2.js",
               "sourcePath": "src/helpers/esm/objectSpread2.js",
               "sourceSha256": "d03a134abca2a223a82172030d7d79a4b779ab3ee7df91391fb62cad74586284"
             },
             {
-              "label": "\\0@oxc-project+runtime@0.156.0/helpers/esm/objectWithoutPropertiesLoose.js",
+              "label": "\\0@oxc-project+runtime@0.160.0/helpers/esm/objectWithoutPropertiesLoose.js",
               "sourcePath": "src/helpers/esm/objectWithoutPropertiesLoose.js",
-              "sourceSha256": "625b5d223cee76c6883bac69a573ac5512414c2174b2c4bde50d1543e71d97a1"
+              "sourceSha256": "7ec48646adf76d3a2bbea809b7e0134337b7e5f20fe2169cbac65cc3cea13987"
             },
             {
-              "label": "\\0@oxc-project+runtime@0.156.0/helpers/esm/objectWithoutProperties.js",
+              "label": "\\0@oxc-project+runtime@0.160.0/helpers/esm/objectWithoutProperties.js",
               "sourcePath": "src/helpers/esm/objectWithoutProperties.js",
-              "sourceSha256": "f0d056e4c8fec80fe2fe09364c7f30ae67e3f2e2818e76f8d967544f6335bb98"
+              "sourceSha256": "2fe3f649882208db45a72e6d4d33da53e46ed2106393e04c82a708bf8c63f716"
             },
             {
-              "label": "\\0@oxc-project+runtime@0.156.0/helpers/esm/asyncToGenerator.js",
+              "label": "\\0@oxc-project+runtime@0.160.0/helpers/esm/asyncToGenerator.js",
               "sourcePath": "src/helpers/esm/asyncToGenerator.js",
               "sourceSha256": "d08e6edc7ad01f1116fcbfbd11da76fd9ca700fc17b6e2d1067d16f55564fde3"
             }
@@ -642,7 +642,7 @@
   ],
   "verifiedSourceRebuilds": {
     "vendor/export/docx.js": {
-      "sha256": "1280b200b7384c883a64e524ec9281c09e92d3e0016d459d1f58a2c30b62ec0a",
+      "sha256": "76024f20a0ae5d0db562a9f3a19dc79d2ae8f942cae71967a89f2faa409ca513",
       "command": "bash scripts/verify-docx-upstream.sh"
     },
     "vendor/export/pdfmake.js": {

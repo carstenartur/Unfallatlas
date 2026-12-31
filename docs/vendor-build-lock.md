@@ -51,7 +51,7 @@ Die derzeit abgedeckten Ausgaben sind:
 
 | Lock-Referenz | Paket | Eingabe | ausgelieferte Ausgabe |
 |---|---|---|---|
-| `export.docx.iife` | `docx@9.16.2` | `dist/index.iife.js` | `vendor/export/docx.js` |
+| `export.docx.iife` | `docx@9.23.0` | `dist/index.iife.js` | `vendor/export/docx.js` |
 | `export.pdfmake.min` | `pdfmake@0.3.16` | `build/pdfmake.min.js` | `vendor/export/pdfmake.js` |
 | `export.pdfmake.font-container` | `pdfmake@0.3.16` | `build/vfs_fonts.js` | `vendor/export/pdfmake-fonts.js` |
 
@@ -107,21 +107,26 @@ einen vollständigen SBOM-Status vorzutäuschen.
 
 ## Reproduktion des ausgelieferten DOCX-Bundles
 
-Für `docx@9.16.2` wurde das vollständige Upstream-Build mit Node 26.13.1
-und npm 11.20.0 aus dem vom npm-Release benannten Git-Stand
-`8fed97ef529a6e467fc23cf07d41c07f15823df7` ausgeführt. Das im Quellarchiv
+Der Browserbuild für `docx@9.23.0` nutzt den vom npm-Release benannten
+Git-Stand `72ff3427646e3a156a43aa589c6c22cc60ca8912`. Das im Quellarchiv
 enthaltene npm-Lockfile liegt vollständig in `vendor/docx-build/npm-lock.json.gz`.
 Das Prüfskript vergleicht die entpackte Kopie byteweise mit der Herstellerdatei.
-Sie fixiert auch die Versionen von fflate (0.8.3),
-nanoid (6.0.2), Vite (8.3.8) und Rolldown (1.2.18). Gebautes und vom
-Site-Build kopiertes IIFE haben jeweils 1.073.322 Bytes und denselben SHA-256
-`1280b200b7384c883a64e524ec9281c09e92d3e0016d459d1f58a2c30b62ec0a`.
+Sie fixiert auch die Versionen von fflate (0.8.3), nanoid (6.0.2), Vite (8.4.0)
+und Rolldown (1.3.4).
+
+Der lokale Vite-Build mit Node 26.15.1 und den geprüften Paketen aus dem
+Hersteller-Lock reproduzierte das Browser-IIFE ohne TypeScript-Deklarationen.
+Das Ergebnis und die Datei aus dem npm-Paket enthalten jeweils 1.218.201 Bytes
+mit SHA-256 `76024f20a0ae5d0db562a9f3a19dc79d2ae8f942cae71967a89f2faa409ca513`.
+Für die vollständige Prüfung führt `scripts/verify-docx-upstream.sh`
+weiterhin `npm ci` und das gesamte Build-Skript des Herstellers aus.
+
 Der Seitenbuild prüft die drei npm-Quellpfade im IIFE, den Hash des
 entpackten Hersteller-Locks und die unveränderten MIT-Texte. Notice und
 CycloneDX binden `fflate@0.8.3` und `nanoid@6.0.2` als enthaltene Komponenten
 an `vendor/export/docx.js`.
 
-Die 360 im IIFE markierten DOCX-Quelldateien sind im Herstellerarchiv enthalten.
+Die 380 im IIFE markierten DOCX-Quelldateien sind im Herstellerarchiv enthalten.
 Beim Packer liegt unter dem Marker `src/export/packer/stream.ts` auch der
 `events@3.3.0`-Polyfill. Das Modul importiert den EventEmitter und übernimmt die
 benötigte Pipe-Implementierung aus `stream-browserify@3.0.0`. Beide stammen aus
@@ -131,12 +136,13 @@ weitere Node-Mitwirkende ab. Die Bytebereiche im ausgelieferten IIFE und ihre
 Lizenztexte sind einzeln in den Notices und in CycloneDX verzeichnet.
 
 Zusätzlich nennt das ausgelieferte IIFE neun virtuelle Laufzeitmodule.
-Rolldown 1.2.18 erzeugt den CommonJS-Helfer aus `runtime-base.js`; acht
-weitere Helfer stammen aus `@oxc-project/runtime@0.156.0`. Der Herkunftsnachweis
+Rolldown 1.3.4 erzeugt den CommonJS-Helfer aus `runtime-base.js`. Acht
+weitere Helfer stammen aus `@oxc-project/runtime@0.160.0`. Der Herkunftsnachweis
 verknüpft jeden Modulnamen mit dem Hash der unveränderten Quelldatei.
 Die Hashes beziehen sich auf die Quellen vor der Minifizierung. Der
 Herstellerbuild prüft diese Originaldateien und die ausgelieferten
 Lizenztexte einschließlich der von Rolldown und Oxc benannten Drittanbieter.
+Für Oxc sind die Hinweise zu esbuild und `@babel/runtime@8.0.8` archiviert.
 Der separate Abgleich des vollständigen IIFE prüft die erzeugten Bytes.
 
 Nach `npm ci` im Repository reproduziert der folgende Befehl den Vergleich.
