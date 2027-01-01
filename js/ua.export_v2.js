@@ -2565,10 +2565,10 @@
 
     // Add POI information to text report
     if (poiAnalysis?.facilities?.length) {
-      lines.push("POI-Analyse (Schulen, Kindergärten, Kitas):");
+      lines.push("Orte im Umfeld (Schulen und Kitas):");
       
       if (poiAnalysis.totalWithin > 0) {
-        lines.push(`Im Ausschnitt: ${poiAnalysis.totalWithin} POI(s)`);
+        lines.push(`Im Ausschnitt: ${poiAnalysis.totalWithin}`);
         for (const [type, count] of Object.entries(poiAnalysis.withinByType)) {
           const typeLabel = type === "school" ? "Schulen" : type === "kindergarten" ? "Kindergärten" : type === "childcare" ? "Kitas" : type;
           lines.push(`  - ${typeLabel}: ${count}`);
@@ -2576,7 +2576,7 @@
       }
       
       if (poiAnalysis.totalNear > 0) {
-        lines.push(`In der Nähe (< 200m): ${poiAnalysis.totalNear} POI(s)`);
+        lines.push(`In der Nähe (< 200m): ${poiAnalysis.totalNear}`);
         for (const [type, count] of Object.entries(poiAnalysis.nearByType)) {
           const typeLabel = type === "school" ? "Schulen" : type === "kindergarten" ? "Kindergärten" : type === "childcare" ? "Kitas" : type;
           lines.push(`  - ${typeLabel}: ${count}`);
@@ -2777,11 +2777,11 @@
     let poiHtmlSection = "";
     if (poiAnalysis?.facilities?.length) {
       poiHtmlSection = `
-        <div style="margin-top:12px; font-weight:900;">POI-Analyse (Schulen, Kindergärten, Kitas)</div>
+        <div style="margin-top:12px; font-weight:900;">Orte im Umfeld (Schulen und Kitas)</div>
         <div style="margin-top:6px; color:#444;">`;
       
       if (poiAnalysis.totalWithin > 0) {
-        poiHtmlSection += `<div><strong>Im Ausschnitt:</strong> ${poiAnalysis.totalWithin} POI(s)`;
+        poiHtmlSection += `<div><strong>Im Ausschnitt:</strong> ${poiAnalysis.totalWithin}`;
         const typeLabels = [];
         for (const [type, count] of Object.entries(poiAnalysis.withinByType)) {
           const label = type === "school" ? "Schulen" : type === "kindergarten" ? "Kindergärten" : type === "childcare" ? "Kitas" : type;
@@ -2794,7 +2794,7 @@
       }
       
       if (poiAnalysis.totalNear > 0) {
-        poiHtmlSection += `<div><strong>In der Nähe (&lt; 200m):</strong> ${poiAnalysis.totalNear} POI(s)`;
+        poiHtmlSection += `<div><strong>In der Nähe (&lt; 200m):</strong> ${poiAnalysis.totalNear}`;
         const typeLabels = [];
         for (const [type, count] of Object.entries(poiAnalysis.nearByType)) {
           const label = type === "school" ? "Schulen" : type === "kindergarten" ? "Kindergärten" : type === "childcare" ? "Kitas" : type;

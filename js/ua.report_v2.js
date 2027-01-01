@@ -95,6 +95,7 @@
     "Volkswirtschaftliche Bedeutung",
     "Modellrechnung für Personenschäden",
     "Empfohlene Maßnahmen",
+    "Orte im Umfeld (Schulen und Kitas)",
     "POI-Analyse",
     "Bezugsdokumente:",
     "Bisherige politische Befassung:",
@@ -3412,7 +3413,7 @@
       const poi = sd && sd.poi;
       const hasPoi = poi && (poi.totalWithin > 0 || poi.totalNear > 0);
       const facilities = reportFacilities(poi);
-      const poiTextSection = extractSection(textLines, "POI-Analyse");
+      const poiTextSection = extractFacilitySection(textLines);
       if (hasPoi || facilities.length || poiTextSection.length > 0) {
         children.push(
           new Paragraph({
@@ -5476,7 +5477,7 @@
       const poi = sd && sd.poi;
       const hasPoi = poi && (poi.totalWithin > 0 || poi.totalNear > 0);
       const facilities = reportFacilities(poi);
-      const poiSection = extractSection(textLines, "POI-Analyse");
+      const poiSection = extractFacilitySection(textLines);
       if (hasPoi || facilities.length || poiSection.length > 0) {
         docDefinition.content.push({
           text: "SENSIBLE EINRICHTUNGEN",
@@ -5878,6 +5879,11 @@
   // =====================================================================
   // Helper functions
   // =====================================================================
+
+  function extractFacilitySection(lines) {
+    const current = extractSection(lines, "Orte im Umfeld (Schulen und Kitas)");
+    return current.length ? current : extractSection(lines, "POI-Analyse");
+  }
 
   /**
    * Extract a section from text lines

@@ -153,12 +153,12 @@ Dies erzeugt automatisch die Datei `out/poi_hannover.geojson`.
 
 **GitHub Workflow**: Ein automatisierter GitHub Actions Workflow (`generate-and-commit.yml`) erzeugt POI-Daten für alle Städte in `cities.txt`. Der Workflow kann manuell ausgelöst werden und committet die erzeugten Dateien automatisch.
 
-### POI-Analyse im Export
+### Schulen und Kitas im Export
 
 Die V2-Exportfunktion analysiert automatisch:
 
-1. **POIs im Ausschnitt**: Direkt innerhalb des markierten/angezeigten Bereichs
-2. **POIs in der Nähe**: Innerhalb von 200m vom Ausschnitt
+1. **Schulen und Kitas im Ausschnitt**: Direkt innerhalb des markierten/angezeigten Bereichs
+2. **Schulen und Kitas in der Nähe**: Innerhalb von 200m vom Ausschnitt
 
 Die Analyse wird sowohl im Text-Export als auch im HTML-Report dargestellt.
 
@@ -440,7 +440,7 @@ Die exportierten Dokumente enthalten folgende Abschnitte:
 
 #### Export-Optionen
 
-Im Exportdialog steuern **Kartenausschnitt**, **POIs (Schulen/Kitas)** und **Referenzdokumente**, welche Karten und ergänzenden Informationen im Bericht erscheinen. **Maßnahmenvorschläge** übernimmt passende Katalogeinträge mit Fundstelle und Prüffrage für die Ortsbesichtigung. **Volkswirtschaftliche Kosten**, **Stunden-Heatmap** und **OSM-Kontext** ergänzen die jeweils verfügbaren Auswertungen.
+Im Exportdialog steuern **Kartenausschnitt**, **Orte im Umfeld (Schulen und Kitas)** und **Referenzdokumente**, welche Karten und ergänzenden Informationen im Bericht erscheinen. **Maßnahmenvorschläge** übernimmt passende Katalogeinträge mit Fundstelle und Prüffrage für die Ortsbesichtigung. **Volkswirtschaftliche Kosten**, **Stunden-Heatmap** und **OSM-Kontext** ergänzen die jeweils verfügbaren Auswertungen.
 
 ### Technische Details
 

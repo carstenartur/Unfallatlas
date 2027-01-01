@@ -90,6 +90,7 @@ describe('extractSection (post-Sachverhalt stop-list)', () => {
     'Verkehrsräumlicher Kontext (OSM):',
     'Volkswirtschaftliche Bedeutung (Schätzung):',
     'Empfohlene Maßnahmen (automatischer Vorschlag, basierend auf detektierten Mustern):',
+    'Orte im Umfeld (Schulen und Kitas)',
     'POI-Analyse',
     'Bezugsdokumente:',
     'Beschlussvorschlag:'

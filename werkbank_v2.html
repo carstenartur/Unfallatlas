@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; worker-src 'self' blob:; media-src 'self' blob:; form-action 'self'" />
   <meta name="unfallatlas:data-mode" content="gzip-only" />
-  <title>Unfallwerkbank V2 – Analyse + Export (mit POI & Referenzdokumenten)</title>
+  <title>Unfallwerkbank V2 – Analyse und Export</title>
 
   <!-- Build info -->
   <meta name="unfallwerkbank-build" content="2026-07-19 00:00 UTC"/>
@@ -44,7 +44,7 @@
     <div class="panelHeader">
       <div>
         <div class="panelTitle">Unfallwerkbank V2</div>
-        <div class="panelSub" id="panelSub">(Viewport + Analyse/Export + POI)</div>
+        <div class="panelSub" id="panelSub">Kartenausschnitt, Analyse und Export</div>
       </div>
       <div class="headerBtns">
         <button type="button" class="legendBtn" id="legendBtn"
@@ -313,7 +313,7 @@
           <li><strong>Nur „auffällig"</strong> blendet nur solche Unfälle ein, die zu überrepräsentierten <em>exakten</em> Beteiligungskombinationen gehören.</li>
           <li><strong>Bereich markieren</strong>: Rechteck aufziehen → Export bezieht sich auf die Markierung (sonst: aktueller Viewport).</li>
           <li><strong>URL sauber halten</strong>: die Seite entfernt doppelte/alte Parameter beim Laden automatisch.</li>
-          <li><strong>NEU in V2:</strong> Export integriert POI-Daten (Schulen/Kitas) und Bezugsdokumente, falls vorhanden.</li>
+          <li><strong>NEU in V2:</strong> Der Export kann Schulen und Kitas im Umfeld sowie Bezugsdokumente enthalten.</li>
         </ul>
       </div>
 
@@ -394,7 +394,7 @@
           </label>
           <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
             <input type="checkbox" id="cbIncludePOIs" checked style="cursor:pointer;">
-            <span>POIs (Schulen/Kitas)</span>
+            <span>Orte im Umfeld (Schulen und Kitas)</span>
           </label>
           <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
             <input type="checkbox" id="cbIncludeRefs" checked style="cursor:pointer;">
@@ -725,9 +725,9 @@
   <script src="js/ua.heatmap.js?v=2026-01-01"></script>
   <script src="js/ua.osm_context.js?v=2026-11-10-antrag-quality"></script>
   <script src="js/ua.export_template_defaults.js?v=2026-11-12-stadtvergleich"></script>
-  <script src="js/ua.export_v2.js?v=2026-11-14-fallansicht"></script>
+  <script src="js/ua.export_v2.js?v=2027-01-01-umfeld"></script>
   <script src="js/ua.ai_proposal.js?v=2026-11-07-ris"></script>
-  <script src="js/ua.report_v2.js?v=2026-11-14-fallansicht"></script>
+  <script src="js/ua.report_v2.js?v=2027-01-01-umfeld"></script>
   <script src="js/ua.tour.js?v=2026-11-09-mobility"></script>
   <script src="js/ua.area_name_control.js?v=2026-11-08-area-research"></script>
   <script src="js/ua.political-context.js?v=2026-11-10-ris-map"></script>
